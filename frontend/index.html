@@ -81,11 +81,9 @@ nav {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   opacity: 0.6; pointer-events: none; z-index: 0;
 }
-.hero-content { position: relative; z-index: 3; max-width: 600px; padding-top: 68px; flex: 1; }
-.hero-visual { position: relative; z-index: 2; flex: 0 0 auto; width: min(34vw, 380px); aspect-ratio: 1; margin: 68px 2vw 0 auto; display: flex; align-items: center; justify-content: center; }
-.hero-visual-ring { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0%, var(--sage-light) 70%); border: 1px solid rgba(61,96,53,0.15); }
-.hero-visual-text { position: relative; font-family: 'Noto Serif SC', serif; font-size: clamp(40px, 4.2vw, 60px); line-height: 1.35; letter-spacing: 0.12em; color: rgba(39,64,32,0.75); writing-mode: vertical-rl; }
-.hero-visual-seal { position: absolute; width: 56px; height: 56px; right: 14%; bottom: 14%; filter: drop-shadow(0 4px 10px rgba(139,26,26,0.25)); }
+.hero-brush-bg { position: absolute; right: -2%; top: 50%; transform: translateY(-50%); width: 52vw; max-width: 700px; pointer-events: none; z-index: 1; }
+.hero-calligraphy { position: absolute; right: 3rem; top: 50%; transform: translateY(-50%); z-index: 2; pointer-events: none; }
+.hero-content { position: relative; z-index: 3; max-width: 600px; padding-top: 68px; }
 .hero-eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.6rem; display: flex; align-items: center; gap: 12px; }
 .hero-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
 .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 6vw, 76px); font-weight: 300; line-height: 1.08; color: var(--ink); margin-bottom: 1.5rem; letter-spacing: -0.01em; }
@@ -280,7 +278,8 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
 @media (max-width: 900px) {
   nav { padding: 0 1.25rem; } .nav-links { display: none; }
   section { padding: 3.5rem 1.5rem; }
-  .hero { min-height: auto; padding: 7rem 1.5rem 3.5rem; } .hero-visual { display: none; }
+  .hero { min-height: auto; padding: 7rem 1.5rem 3.5rem; }
+  .hero-calligraphy { display: none; } .hero-brush-bg { opacity: 0.06; }
   .intro-strip { flex-direction: column; gap: 1.5rem; padding: 2rem 1.5rem; }
   .intro-divider { width: 40px; height: 1px; }
   .intro-quote { border-left: none; border-top: 1px solid var(--sage-mid); padding-left: 0; padding-top: 1.5rem; }
@@ -337,6 +336,53 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
 <!-- HERO -->
 <section class="hero" id="home" aria-labelledby="hero-heading">
 
+  <!-- Large ink wash brush stroke background -->
+  <svg class="hero-brush-bg" viewBox="0 0 700 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="brush-blur">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04 0.06" numOctaves="4" seed="2" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="ink-blur">
+        <feGaussianBlur stdDeviation="2.5"/>
+      </filter>
+    </defs>
+    <!-- Main vertical brush stroke -->
+    <path d="M380 30 C390 80 410 160 400 260 C390 360 370 420 375 520 C380 600 395 670 385 760" stroke="#3d6035" stroke-width="55" fill="none" stroke-linecap="round" filter="url(#brush-blur)" opacity="0.18"/>
+    <!-- Secondary thinner stroke -->
+    <path d="M440 60 C445 130 435 220 440 320 C445 400 455 480 448 580" stroke="#3d6035" stroke-width="20" fill="none" stroke-linecap="round" filter="url(#brush-blur)" opacity="0.1"/>
+    <!-- Horizontal accent -->
+    <path d="M260 340 C320 335 400 338 480 332 C540 327 590 330 640 328" stroke="#7a5a10" stroke-width="14" fill="none" stroke-linecap="round" filter="url(#brush-blur)" opacity="0.12"/>
+    <!-- Small ink dots -->
+    <circle cx="350" cy="280" r="8" fill="#3d6035" opacity="0.15" filter="url(#ink-blur)"/>
+    <circle cx="430" cy="420" r="5" fill="#3d6035" opacity="0.1" filter="url(#ink-blur)"/>
+    <circle cx="390" cy="550" r="10" fill="#7a5a10" opacity="0.1" filter="url(#ink-blur)"/>
+    <!-- Plum blossom suggestion -->
+    <circle cx="480" cy="180" r="18" fill="none" stroke="#8b1a1a" stroke-width="1.5" opacity="0.2"/>
+    <circle cx="508" cy="165" r="12" fill="none" stroke="#8b1a1a" stroke-width="1.2" opacity="0.15"/>
+    <circle cx="500" cy="200" r="10" fill="none" stroke="#8b1a1a" stroke-width="1.2" opacity="0.15"/>
+    <circle cx="460" cy="196" r="11" fill="none" stroke="#8b1a1a" stroke-width="1.2" opacity="0.15"/>
+    <circle cx="462" cy="163" r="10" fill="none" stroke="#8b1a1a" stroke-width="1.2" opacity="0.15"/>
+    <!-- Bamboo suggestion -->
+    <line x1="555" y1="100" x2="558" y2="650" stroke="#3d6035" stroke-width="8" opacity="0.08"/>
+    <line x1="558" y1="200" x2="600" y2="195" stroke="#3d6035" stroke-width="4" opacity="0.08"/>
+    <line x1="556" y1="310" x2="510" y2="305" stroke="#3d6035" stroke-width="4" opacity="0.08"/>
+    <line x1="557" y1="420" x2="598" y2="416" stroke="#3d6035" stroke-width="4" opacity="0.08"/>
+    <line x1="558" y1="530" x2="512" y2="526" stroke="#3d6035" stroke-width="4" opacity="0.08"/>
+  </svg>
+
+  <!-- Vertical calligraphy -->
+  <div class="hero-calligraphy" aria-hidden="true">
+    <svg viewBox="0 0 48 360" width="48" xmlns="http://www.w3.org/2000/svg">
+      <text x="24" y="52" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="36" fill="rgba(61,96,53,0.22)" font-weight="300">和</text>
+      <text x="24" y="108" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="36" fill="rgba(61,96,53,0.18)" font-weight="300">谐</text>
+      <text x="24" y="164" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="36" fill="rgba(61,96,53,0.15)" font-weight="300">健</text>
+      <text x="24" y="220" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="36" fill="rgba(61,96,53,0.12)" font-weight="300">康</text>
+      <text x="24" y="276" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="36" fill="rgba(122,90,16,0.15)" font-weight="300">針</text>
+      <text x="24" y="332" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="36" fill="rgba(122,90,16,0.12)" font-weight="300">灸</text>
+    </svg>
+  </div>
+
   <div class="hero-content" id="main-content" tabindex="-1">
     <p class="hero-eyebrow" aria-hidden="true"><span class="en-show">Traditional Chinese Medicine · Duluth, GA</span><span class="zh-show">传统中医 · 达卢斯</span></p>
     <h1 id="hero-heading">
@@ -356,12 +402,6 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
     </div>
   </div>
 
-  <!-- Clean decorative panel: seal + vertical 和谐健康. Hidden on phones. -->
-  <div class="hero-visual" aria-hidden="true">
-    <div class="hero-visual-ring"></div>
-    <div class="hero-visual-text">和谐<br>健康</div>
-    <svg class="hero-visual-seal" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#8b1a1a"/><circle cx="14" cy="14" r="10" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="0.8"/><text x="14" y="18.5" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="11" fill="rgba(255,255,255,0.92)">和</text></svg>
-  </div>
 </section>
 
 <!-- INTRO STRIP -->
