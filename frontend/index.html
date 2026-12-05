@@ -376,6 +376,16 @@ body.zh .btn-primary, body.zh .btn-outline, body.zh .nav-cta, body.zh .booking-o
 body.zh .nav-links a { letter-spacing: 0.08em; font-size: 14px; }
 .lang-toggle, .lang-btn.active { border-radius: 0; }
 .section-eyebrow { letter-spacing: 0.2em; }
+/* Type, set the way boutique sites set Cormorant: medium weight and
+   slightly tight headings (the light weight looked spindly), and even
+   "lining" numbers so 15+ and 2000+ sit on the line. */
+.hero h1, .hero h1 em, .section-title, .service-name, .process-title, .booking-option-title, .confirm-title, .footer-brand .logo {
+  font-weight: 500; letter-spacing: -0.02em;
+}
+.hero h1 { letter-spacing: -0.025em; }
+.intro-stat .number { font-weight: 500; }
+.test-quote, .intro-quote { font-weight: 500; }
+body { font-variant-numeric: lining-nums; }
 @media (min-width: 901px) {
   section { padding: 7rem 3rem; }
   .section-title { margin-bottom: 1.75rem; }
