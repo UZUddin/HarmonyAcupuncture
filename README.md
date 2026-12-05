@@ -6,7 +6,6 @@ with online booking that reads and writes her Google Calendar.
 | Doc | For |
 |---|---|
 | `README.md` (this file) | Developers: how it works, setup, security |
-| `HANDOFF.md` | Umamah: setup and ownership transfer checklist |
 | `FOR-DR-DUAN.md` | Dr. Duan: one-time setup, day-to-day use, what to verify, and her online listings |
 
 ## Stack
