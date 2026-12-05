@@ -151,7 +151,7 @@ section { padding: 5.5rem 3rem; position: relative; }
   border-radius: 2px; position: relative; overflow: hidden;
   border: 1px solid var(--stone);
 }
-.about-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.about-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .about-img-frame:not(:has(.about-photo))::after { content: '針灸'; font-family: 'Noto Serif SC', serif; font-size: 80px; color: rgba(90,75,50,0.08); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); line-height: 1; }
 .about-frame-brush { position: absolute; bottom: 0; left: 0; right: 0; pointer-events: none; }
 /* WAX SEAL */
@@ -589,7 +589,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
     </div>
     <div class="about-visual">
       <div class="about-img-frame">
-        <img class="about-photo" src="/dr-duan.jpg" alt="Dr. Duan, licensed acupuncturist" width="200" height="300" loading="lazy" />
+        <img class="about-photo" src="/dr-duan.jpg" alt="Dr. Duan, licensed acupuncturist" width="720" height="960" loading="lazy" />
         <!-- Ink wash mountain at bottom of photo frame -->
         <svg class="about-frame-brush" viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs><filter id="mtn"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.1" numOctaves="4" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12"/></filter></defs>
