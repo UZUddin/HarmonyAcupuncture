@@ -110,6 +110,10 @@ Make an event called **Work** for the hours you're available, for example
 3. On any day, tap **+ Add free time**, choose a start and end time, and tap **Save**.
 4. Use **Next →** to open times for future weeks.
 
+**To change your hours** on the Staff page, tap the time label (for example
+*Work 9:00am ✎*), pick the new start and end, and tap **Save hours**. You can
+also just drag the event in Google Calendar.
+
 A day with no free time shows as closed on the website.
 
 ## Blocking time
