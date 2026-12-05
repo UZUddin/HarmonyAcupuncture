@@ -65,6 +65,15 @@ h1 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500
 .add-block-form select, .add-block-form input { width: 100%; padding: 10px; font-size: 15px; border: 1.5px solid var(--border); border-radius: 6px; }
 .save-block-btn { width: 100%; padding: 12px; font-size: 15px; font-weight: 600; background: var(--sage); color: #fff; border: none; border-radius: 6px; cursor: pointer; margin-top: 4px; }
 .form-error { color: var(--red); font-size: 13px; margin-top: 6px; }
+
+/* Patient details shown when "Reschedule" is tapped */
+.patient-card { background: var(--sage-light); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+.patient-card .pc-name { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.patient-card .pc-row { display: flex; gap: 10px; font-size: 15px; padding: 4px 0; }
+.patient-card .pc-label { min-width: 64px; font-size: 13px; color: var(--text-muted); padding-top: 2px; }
+.patient-card a { color: var(--sage-dark); font-weight: 600; }
+.patient-card .pc-call { display: inline-block; margin-top: 8px; padding: 10px 16px; background: var(--sage); color: #fff; border-radius: 6px; text-decoration: none; font-weight: 600; }
+.length-note { font-size: 13px; color: var(--text-muted); margin: -4px 0 10px; }
 </style>
 </head>
 <body>
@@ -297,12 +306,13 @@ async function loadDay(dateStr) {
         </div>`;
         if (ev.isPatientBooking) {
           html += `<div class="add-block-form" id="reschedule-${ev.id}">
+            ${patientCard(ev)}
             <label>${isZh() ? '新日期' : 'New date'}</label>
             <input type="date" id="reschedule-date-${ev.id}" value="${dateStr}" />
-            <div class="form-row-inline" style="margin-top:10px;">
-              <div><label>${isZh() ? '开始时间' : 'Start'}</label>${buildTimeSelect(`reschedule-start-${ev.id}`)}</div>
-              <div><label>${isZh() ? '结束时间' : 'End'}</label>${buildTimeSelect(`reschedule-end-${ev.id}`)}</div>
+            <div style="margin-top:10px;">
+              <label>${isZh() ? '新开始时间' : 'New start time'}</label>${buildTimeSelect(`reschedule-start-${ev.id}`, startTimeValue(ev.start))}
             </div>
+            <p class="length-note" style="margin-top:6px;">${isZh() ? `时长保持 ${minutesBetween(ev)} 分钟不变` : `Keeps the same length (${minutesBetween(ev)} min)`}</p>
             <button class="save-block-btn" onclick="saveReschedule('${ev.id}','${dateStr}')">${isZh() ? '保存新时间' : 'Save new time'}</button>
             <p class="form-error" id="reschedule-error-${ev.id}"></p>
           </div>`;
@@ -341,17 +351,45 @@ async function loadDay(dateStr) {
   }
 }
  
-function buildTimeSelect(id) {
+function buildTimeSelect(id, selected) {
   let options = '';
   for (let h = 7; h <= 20; h++) {
     for (let m = 0; m < 60; m += 30) {
       const hh = String(h).padStart(2, '0');
       const mm = String(m).padStart(2, '0');
       const label = new Date(`2000-01-01T${hh}:${mm}`).toLocaleTimeString(isZh() ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit' });
-      options += `<option value="${hh}:${mm}">${label}</option>`;
+      const sel = selected === `${hh}:${mm}` ? ' selected' : '';
+      options += `<option value="${hh}:${mm}"${sel}>${label}</option>`;
     }
   }
   return `<select id="${id}">${options}</select>`;
+}
+
+// "09:30" for an ISO time, in the clinic's timezone (pre-selects the
+// appointment's current start time).
+function startTimeValue(iso) {
+  return new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: CLINIC_TZ });
+}
+
+function minutesBetween(ev) {
+  return Math.round((new Date(ev.end) - new Date(ev.start)) / 60000);
+}
+
+function patientCard(ev) {
+  const p = ev.patient || {};
+  const dateText = new Date(ev.start).toLocaleDateString(isZh() ? 'zh-CN' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: CLINIC_TZ });
+  const row = (label, value) => (value ? `<div class="pc-row"><span class="pc-label">${label}</span><span>${value}</span></div>` : '');
+  const service = p.service ? (isZh() ? p.service.zh : p.service.en) : '';
+  const tel = (p.phone || '').replace(/[^\d+]/g, '');
+  return `<div class="patient-card">
+    <div class="pc-name">${escapeHtml(p.name || ev.summary)}</div>
+    ${row(isZh() ? '类型' : 'Visit', escapeHtml(service))}
+    ${row(isZh() ? '时间' : 'When', `${escapeHtml(dateText)}, ${fmtTime(ev.start)} – ${fmtTime(ev.end)} (${minutesBetween(ev)} ${isZh() ? '分钟' : 'min'})`)}
+    ${row(isZh() ? '电话' : 'Phone', p.phone ? `<a href="tel:${escapeHtml(tel)}">${escapeHtml(p.phone)}</a>` : '')}
+    ${row(isZh() ? '邮箱' : 'Email', p.email ? `<a href="mailto:${escapeHtml(p.email)}">${escapeHtml(p.email)}</a>` : '')}
+    ${row(isZh() ? '主诉' : 'Concern', escapeHtml(p.concern || ''))}
+    ${p.phone ? `<a class="pc-call" href="tel:${escapeHtml(tel)}">📞 ${isZh() ? '致电患者' : 'Call patient'}</a>` : ''}
+  </div>`;
 }
  
 function toggleAddForm(dateStr) {
@@ -436,7 +474,6 @@ function toggleRescheduleForm(eventId) {
 async function saveReschedule(eventId, originalDate) {
   const new_date = document.getElementById(`reschedule-date-${eventId}`).value;
   const start_time = document.getElementById(`reschedule-start-${eventId}`).value;
-  const end_time = document.getElementById(`reschedule-end-${eventId}`).value;
   const errorEl = document.getElementById(`reschedule-error-${eventId}`);
   errorEl.textContent = '';
  
@@ -444,7 +481,7 @@ async function saveReschedule(eventId, originalDate) {
     const res = await fetch(`${API_BASE}/api/admin/appointment/${eventId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json', 'X-Admin-Passcode': passcode },
-      body: JSON.stringify({ original_date: originalDate, new_date, start_time, end_time }),
+      body: JSON.stringify({ new_date, start_time }),
     });
     const data = await safeJson(res);
     if (!res.ok) {
