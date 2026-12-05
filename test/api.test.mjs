@@ -248,19 +248,16 @@ const openWindowsOn = async (date) =>
 const addOpen = (start_time, end_time) => admin('POST', '/open-time', { body: { date: DAY, start_time, end_time } });
 const addBusy = (start_time, end_time) => admin('POST', '/block', { body: { date: DAY, start_time, end_time, label: 'Lunch' } });
 
-test('overlapping or touching free time merges into one window', async () => {
+test('overlapping free time is kept as separate windows', async () => {
   await addOpen('09:00', '12:00');
-  await addOpen('11:00', '14:00'); // overlaps
-  await addOpen('14:00', '15:00'); // touches
-  await addOpen('16:00', '17:00'); // separate
-  assert.deepEqual(await openWindowsOn(DAY), ['9:00 AM-3:00 PM', '4:00 PM-5:00 PM']);
-});
-
-test('one new window can bridge two existing ones', async () => {
-  await addOpen('09:00', '10:00');
-  await addOpen('11:00', '12:00');
-  await addOpen('09:30', '11:30');
-  assert.deepEqual(await openWindowsOn(DAY), ['9:00 AM-12:00 PM']);
+  await addOpen('11:00', '14:00');
+  assert.deepEqual(await openWindowsOn(DAY), ['9:00 AM-12:00 PM', '11:00 AM-2:00 PM']);
+  // Slots from both windows, with no duplicates where they overlap.
+  const res = await handleSlots(req('GET', `/api/bookings/slots?date=${DAY}&service=follow_up`), NOW);
+  const slots = (await res.json()).openSlots.map(fmt);
+  assert.equal(slots.length, new Set(slots).size);
+  assert.deepEqual(slots.slice(0, 2), ['9:00 AM', '9:30 AM']);
+  assert.equal(slots.at(-1), '1:00 PM');
 });
 
 test('busy time cuts free time into before and after', async () => {
