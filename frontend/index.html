@@ -42,11 +42,14 @@ body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--
 body.zh { font-family: 'Noto Serif SC', 'Inter', serif; }
 body.zh .zh-show { display: inline; } body.zh .en-show { display: none; }
 body:not(.zh) .zh-show { display: none; } body:not(.zh) .en-show { display: inline; }
+body.zh .zh-block { display: block; } body.zh .en-block { display: none; }
+body:not(.zh) .zh-block { display: none; } body:not(.zh) .en-block { display: block; }
 
 /* SKIP */
 .skip-link { position: absolute; top: -100px; left: 1rem; z-index: 9999; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 4px; font-size: 14px; text-decoration: none; font-weight: 500; transition: top .15s; }
 .skip-link:focus { top: 1rem; }
 :focus-visible { outline: 3px solid var(--gold-mid); outline-offset: 3px; border-radius: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 /* NAV */
 nav {
@@ -95,9 +98,13 @@ nav {
 .btn-outline { color: var(--sage-dark); font-size: 14px; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--sage-mid); padding: 12px 22px; border-radius: 40px; cursor: pointer; font-family: 'Inter', sans-serif; transition: all .2s; background: none; }
 .btn-outline:hover { border-color: var(--sage); color: var(--sage); }
 
+/* BRUSH DIVIDER */
+.brush-divider { width: 100%; overflow: hidden; line-height: 0; }
+.brush-divider svg { display: block; width: 100%; }
 
 /* INTRO STRIP */
 .intro-strip { background: #fff; padding: 2.5rem 3rem; display: flex; gap: 3rem; align-items: center; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+.intro-strip::after { content: '和'; position: absolute; right: 2rem; font-family: 'Noto Serif SC', serif; font-size: 120px; color: rgba(61,96,53,0.04); pointer-events: none; line-height: 1; top: 50%; transform: translateY(-50%); }
 .intro-stat { text-align: center; flex: 1; }
 .intro-stat .number { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: var(--sage-dark); line-height: 1; }
 .intro-stat .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
@@ -117,45 +124,48 @@ section { padding: 5.5rem 3rem; position: relative; }
 .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
 .service-card {
   background: #fff; padding: 2rem 1.75rem;
-  border: 1px solid var(--border); border-radius: 12px;
+  border: 1px solid var(--border); border-radius: 2px;
   position: relative; overflow: hidden;
   transition: box-shadow .2s, transform .2s;
 }
 .service-card:hover { box-shadow: 0 8px 32px rgba(61,96,53,0.1); transform: translateY(-2px); }
-.service-icon-wrap { width: 52px; height: 52px; border-radius: 50%; background: var(--sage-light); color: var(--sage); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
-.service-icon-wrap svg { width: 28px; height: 28px; }
+.service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--sage-mid); }
+.service-brush { position: absolute; bottom: -8px; right: -8px; opacity: 0.06; pointer-events: none; }
+.service-icon-wrap { margin-bottom: 1.25rem; }
 .service-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; margin-bottom: 0.5rem; color: var(--ink); }
 .service-zh { font-family: 'Noto Serif SC', serif; font-size: 13px; color: var(--text-muted); margin-bottom: 0.75rem; letter-spacing: 0.08em; }
 .service-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.75; }
 
 /* ABOUT */
 .about { background: var(--cream-mid); overflow: hidden; }
+.about::before { content: '仁'; position: absolute; left: -2rem; top: 50%; transform: translateY(-50%); font-family: 'Noto Serif SC', serif; font-size: 280px; color: rgba(61,96,53,0.04); pointer-events: none; line-height: 1; }
 .about-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; position: relative; z-index: 1; }
 .cred-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 12px; list-style: none; }
 .cred-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--text-secondary); }
 .cred-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-mid); flex-shrink: 0; margin-top: 7px; }
 .about-visual { position: relative; display: flex; align-items: center; justify-content: center; }
-.about-photo {
-  width: 100%; max-width: 360px; aspect-ratio: 4/5; border-radius: 12px; overflow: hidden;
-  background: linear-gradient(160deg, var(--sage-light) 0%, #efe6d6 100%);
-  border: 1px solid var(--border);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+.about-img-frame {
+  width: 100%; max-width: 360px; aspect-ratio: 3/4;
+  background: linear-gradient(160deg, #e8dfd0 0%, #ddd4c0 100%);
+  border-radius: 2px; position: relative; overflow: hidden;
+  border: 1px solid var(--stone);
 }
-.about-photo img { width: 100%; height: 100%; object-fit: cover; }
-.about-photo-seal { width: 64px; height: 64px; margin-bottom: 6px; }
-.about-photo-name { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--ink); }
-.about-photo-sub { font-size: 13px; color: var(--text-muted); letter-spacing: 0.04em; }
+.about-img-frame::after { content: '針灸'; font-family: 'Noto Serif SC', serif; font-size: 80px; color: rgba(90,75,50,0.08); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); line-height: 1; }
+.about-frame-brush { position: absolute; bottom: 0; left: 0; right: 0; pointer-events: none; }
+/* WAX SEAL */
+.wax-seal { position: absolute; bottom: -20px; right: -20px; z-index: 2; filter: drop-shadow(2px 4px 8px rgba(139,26,26,0.25)); }
 
 /* PROCESS */
 .process { background: #fff; }
 .process-inner { max-width: 1100px; margin: 0 auto; }
-.process-row { display: flex; align-items: flex-start; gap: 0; margin-top: 2.5rem; list-style: none; }
+.process-brush-row { display: flex; align-items: flex-start; gap: 0; margin-top: 3rem; }
 .process-step { flex: 1; padding: 2rem 1.5rem; position: relative; }
-.process-step::after { content: ''; position: absolute; right: 0; top: 2rem; bottom: 2rem; width: 1px; background: var(--border); }
+.process-step::after { content: ''; position: absolute; right: 0; top: 25%; height: 50%; width: 1px; background: var(--stone); }
 .process-step:last-child::after { display: none; }
-.step-kanji { font-family: 'Noto Serif SC', serif; font-size: 32px; color: var(--sage); height: 40px; display: flex; align-items: center; margin-bottom: 0.75rem; line-height: 1; }
-.process-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; color: var(--ink); margin-bottom: 0.5rem; }
+.step-kanji { font-family: 'Noto Serif SC', serif; font-size: 36px; color: var(--sage-mid); height: 44px; display: flex; align-items: center; margin-bottom: 0.75rem; line-height: 1; }
+.process-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; color: var(--ink); margin-bottom: 0.75rem; }
 .step-body { font-size: 13px; color: var(--text-secondary); line-height: 1.75; }
+.process-brush-underline { margin-top: 2.5rem; }
 
 /* BOOKING */
 .booking { background: var(--cream-mid); }
@@ -163,7 +173,8 @@ section { padding: 5.5rem 3rem; position: relative; }
 .booking-header { text-align: center; margin-bottom: 2.5rem; }
 .booking-header .section-body { margin: 0 auto; text-align: center; }
 .booking-options { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 1.5rem; }
-.booking-option-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; transition: box-shadow .2s; position: relative; overflow: hidden; }
+.booking-option-card { background: #fff; border: 1px solid var(--border); border-radius: 2px; padding: 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; transition: box-shadow .2s; position: relative; overflow: hidden; }
+.booking-option-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--sage-mid); }
 .booking-option-card:hover { box-shadow: 0 4px 24px rgba(61,96,53,0.1); }
 .booking-option-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--sage-light); display: flex; align-items: center; justify-content: center; color: var(--sage); }
 .booking-option-icon svg { width: 24px; height: 24px; }
@@ -173,7 +184,7 @@ section { padding: 5.5rem 3rem; position: relative; }
 .booking-option-cta:hover { background: var(--sage-dark); }
 .booking-option-cta.outline { background: none; color: var(--sage-dark); border: 1.5px solid var(--sage-mid); }
 .booking-option-cta.outline:hover { background: var(--sage-light); }
-.booking-form-wrap { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: none; }
+.booking-form-wrap { background: #fff; border: 1px solid var(--border); border-radius: 2px; overflow: hidden; display: none; }
 .booking-form-wrap.open { display: block; }
 .booking-form-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
 .booking-form-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; }
@@ -247,6 +258,13 @@ section { padding: 5.5rem 3rem; position: relative; }
 .submit-btn:hover { background: var(--sage-dark); }
 .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .form-note { text-align: center; margin-top: 12px; font-size: 15px; min-height: 20px; }
+.call-banner { background: var(--ink-soft); color: #fff; border-radius: 2px; padding: 2rem 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; margin-top: 1.5rem; position: relative; overflow: hidden; }
+.call-banner::after { content: '電'; font-family: 'Noto Serif SC', serif; font-size: 100px; color: rgba(255,255,255,0.04); position: absolute; right: 8rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.call-banner h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; margin-bottom: 4px; }
+.call-banner p { font-size: 13px; color: rgba(255,255,255,0.6); }
+.call-btn { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); padding: 13px 26px; border-radius: 40px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: opacity .2s; }
+.call-btn:hover { opacity: 0.9; }
+.call-btn svg { width: 18px; height: 18px; }
 
 /* TESTIMONIALS */
 .testimonials { background: var(--cream); }
@@ -254,7 +272,8 @@ section { padding: 5.5rem 3rem; position: relative; }
 .test-header { text-align: center; margin-bottom: 3rem; }
 .test-header .section-body { margin: 0 auto; }
 .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.test-card { padding: 1.75rem; border: 1px solid var(--border); border-radius: 12px; background: #fff; position: relative; }
+.test-card { padding: 1.75rem; border: 1px solid var(--border); border-radius: 2px; background: #fff; position: relative; }
+.test-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--sage-mid), transparent); }
 .test-stars { color: var(--gold-mid); font-size: 12px; margin-bottom: 10px; letter-spacing: 3px; }
 .test-quote { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-style: italic; color: var(--ink-soft); line-height: 1.65; margin-bottom: 1rem; }
 .test-quote::before { content: '\201C'; color: var(--gold-mid); font-size: 28px; line-height: 0; vertical-align: -8px; margin-right: 2px; }
@@ -262,6 +281,7 @@ section { padding: 5.5rem 3rem; position: relative; }
 
 /* FOOTER */
 footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3rem 2rem; position: relative; overflow: hidden; }
+footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size: 400px; color: rgba(255,255,255,0.025); position: absolute; right: -2rem; bottom: -4rem; pointer-events: none; line-height: 1; }
 .footer-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
 .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
 .footer-brand .logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: #fff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 10px; }
@@ -277,8 +297,7 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
 /* RESPONSIVE */
 @media (max-width: 900px) {
   nav { padding: 0 1.25rem; } .nav-links { display: none; }
-  section { padding: 3.5rem 1.5rem; }
-  .hero { min-height: auto; padding: 7rem 1.5rem 3.5rem; }
+  section { padding: 3.5rem 1.5rem; } .hero { padding: 0 1.5rem; }
   .hero-calligraphy { display: none; } .hero-brush-bg { opacity: 0.06; }
   .intro-strip { flex-direction: column; gap: 1.5rem; padding: 2rem 1.5rem; }
   .intro-divider { width: 40px; height: 1px; }
@@ -286,19 +305,14 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
   .about-inner { grid-template-columns: 1fr; gap: 3rem; } .about-visual { display: none; }
   .booking-options { grid-template-columns: 1fr; }
   .date-grid { grid-template-columns: repeat(2, 1fr); }
-  .test-grid { grid-template-columns: 1fr; } .process-row { flex-direction: column; } .process-step { padding: 1.25rem 0; } .process-step::after { display: none; }
+  .test-grid { grid-template-columns: 1fr; } .process-brush-row { flex-direction: column; } .process-step::after { display: none; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .call-banner { flex-direction: column; text-align: center; }
 }
 @media (max-width: 520px) {
-  nav { padding: 0 1rem; height: 60px; }
+  nav { padding: 0 1rem; }
   .nav-logo { font-size: 17px; gap: 8px; }
-  .nav-logo-seal { width: 24px; height: 24px; }
   .nav-cta { display: none; }
-  .intro-strip { flex-direction: row; flex-wrap: wrap; justify-content: space-around; }
-  .intro-stat { flex: 0 0 30%; }
-  .intro-stat .number { font-size: 28px; }
-  .intro-divider { display: none; }
-  .intro-quote { flex-basis: 100%; font-size: 18px; }
 }
 
 </style>
@@ -401,8 +415,16 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
       </a>
     </div>
   </div>
-
 </section>
+
+<!-- BRUSH STROKE DIVIDER 1 -->
+<div class="brush-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 28" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <defs><filter id="bd1"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.8" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+    <path d="M0 18 C120 10 240 22 360 14 C480 6 600 20 720 13 C840 6 960 18 1080 12 C1200 6 1320 16 1440 11 L1440 28 L0 28 Z" fill="#f2ebe0" filter="url(#bd1)"/>
+    <path d="M0 22 C200 14 400 24 600 18 C800 12 1000 22 1200 16 C1320 12 1400 19 1440 17" stroke="#a8c4a0" stroke-width="1.5" fill="none" filter="url(#bd1)" opacity="0.6"/>
+  </svg>
+</div>
 
 <!-- INTRO STRIP -->
 <div class="intro-strip" role="region" aria-label="Practice highlights">
@@ -429,9 +451,20 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
 
       <!-- ACUPUNCTURE -->
       <article class="service-card" role="listitem">
-        <div class="service-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l9.5-9.5"/><path d="M13 11l5.5-5.5" stroke-width="2.6"/><path d="M14.6 7.6l1.8 1.8M16.3 5.9l1.8 1.8"/><path d="M2.5 21.5h3.5"/></svg>
+        <div class="service-icon-wrap">
+          <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><filter id="si1"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
+            <!-- Brush-stroke needle -->
+            <path d="M24 4 C24.5 8 25 14 24.5 22 C24 30 23.5 38 24 44" stroke="#3d6035" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#si1)"/>
+            <path d="M18 18 C20 17 22 16.5 24.5 17 C27 17.5 29 18 31 18.5" stroke="#3d6035" stroke-width="1.5" fill="none" stroke-linecap="round" filter="url(#si1)" opacity="0.6"/>
+            <path d="M17 26 C19.5 25 22 24.5 24.5 25 C27 25.5 29.5 26 32 26.5" stroke="#3d6035" stroke-width="1.2" fill="none" stroke-linecap="round" filter="url(#si1)" opacity="0.5"/>
+            <circle cx="24" cy="6" r="2.5" fill="#7a5a10" opacity="0.8"/>
+          </svg>
         </div>
+        <!-- Faint brush stroke behind card -->
+        <svg class="service-brush" width="100" height="80" viewBox="0 0 100 80" aria-hidden="true">
+          <path d="M10 70 C30 50 60 40 90 20" stroke="#3d6035" stroke-width="30" fill="none" stroke-linecap="round" opacity="0.06"/>
+        </svg>
         <h3 class="service-name"><span class="en-show">Acupuncture</span><span class="zh-show">针灸治疗</span></h3>
         <p class="service-zh" aria-hidden="true"><span class="en-show">针灸</span></p>
         <p class="service-desc"><span class="en-show">Targeted needle therapy to relieve pain, reduce stress, and restore the natural flow of Qi through your body's meridian pathways.</span><span class="zh-show">通过精准的针刺疗法，缓解疼痛、减轻压力，恢复经络中气的自然流通。</span></p>
@@ -439,9 +472,18 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
 
       <!-- CUPPING -->
       <article class="service-card" role="listitem">
-        <div class="service-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M8 19c-1.6-2-2.4-4.3-2.4-6.6C5.6 8.8 8.4 6 12 6s6.4 2.8 6.4 6.4c0 2.3-.8 4.6-2.4 6.6"/><path d="M9.2 11.2c.4-1.4 1.5-2.4 2.9-2.7"/></svg>
+        <div class="service-icon-wrap">
+          <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><filter id="si2"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
+            <path d="M14 30 C12 20 14 10 24 8 C34 10 36 20 34 30" stroke="#3d6035" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#si2)"/>
+            <path d="M12 32 L36 32" stroke="#3d6035" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#si2)"/>
+            <ellipse cx="24" cy="36" rx="12" ry="5" stroke="#3d6035" stroke-width="2" fill="none" filter="url(#si2)"/>
+            <path d="M20 20 C22 18 26 18 28 20" stroke="#7a5a10" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.6"/>
+          </svg>
         </div>
+        <svg class="service-brush" width="100" height="80" viewBox="0 0 100 80" aria-hidden="true">
+          <path d="M5 60 C35 45 65 35 95 15" stroke="#7a5a10" stroke-width="28" fill="none" stroke-linecap="round" opacity="0.06"/>
+        </svg>
         <h3 class="service-name"><span class="en-show">Cupping therapy</span><span class="zh-show">拔罐疗法</span></h3>
         <p class="service-zh" aria-hidden="true"><span class="en-show">拔罐</span></p>
         <p class="service-desc"><span class="en-show">Traditional suction cup therapy that increases circulation, releases muscle tension, and supports deep tissue healing.</span><span class="zh-show">传统拔罐疗法，促进血液循环，缓解肌肉紧张，支持深层组织愈合。</span></p>
@@ -449,9 +491,21 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
 
       <!-- HERBAL -->
       <article class="service-card" role="listitem">
-        <div class="service-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/><path d="M9 15h3.5M11 13V9.5"/></svg>
+        <div class="service-icon-wrap">
+          <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><filter id="si3"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
+            <!-- Bamboo-style herb -->
+            <path d="M24 44 C24 36 23.5 28 24 20 C24.5 12 24 6 24 4" stroke="#3d6035" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#si3)"/>
+            <path d="M24 32 C30 28 36 24 40 18" stroke="#3d6035" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#si3)"/>
+            <path d="M24 22 C18 18 12 14 8 8" stroke="#3d6035" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#si3)"/>
+            <path d="M24 14 C28 10 32 8 36 6" stroke="#3d6035" stroke-width="1.5" fill="none" stroke-linecap="round" filter="url(#si3)" opacity="0.7"/>
+            <circle cx="40" cy="18" r="4" fill="#3d6035" opacity="0.3" filter="url(#si3)"/>
+            <circle cx="8" cy="8" r="3.5" fill="#3d6035" opacity="0.25" filter="url(#si3)"/>
+          </svg>
         </div>
+        <svg class="service-brush" width="100" height="80" viewBox="0 0 100 80" aria-hidden="true">
+          <path d="M8 65 C28 50 55 38 92 18" stroke="#3d6035" stroke-width="25" fill="none" stroke-linecap="round" opacity="0.05"/>
+        </svg>
         <h3 class="service-name"><span class="en-show">Herbal medicine</span><span class="zh-show">中草药</span></h3>
         <p class="service-zh" aria-hidden="true"><span class="en-show">草药</span></p>
         <p class="service-desc"><span class="en-show">Custom herbal formulas sourced from traditional Chinese pharmacopoeia, prescribed to complement your acupuncture treatment plan.</span><span class="zh-show">根据传统中医药方，为您量身定制草药配方，配合针灸疗程使用。</span></p>
@@ -459,9 +513,23 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
 
       <!-- MOXIBUSTION -->
       <article class="service-card" role="listitem">
-        <div class="service-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 21v-9.5h3V21"/><circle cx="12" cy="10" r="0.9" fill="currentColor"/><path d="M11.5 7.5c-1.4-1.3 1.2-2.4 0-3.8"/><path d="M14 7.2c-1-1 .9-1.9 0-3"/></svg>
+        <div class="service-icon-wrap">
+          <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><filter id="si4"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
+            <!-- Moxa stick -->
+            <path d="M24 40 L24 16" stroke="#8b1a1a" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#si4)" opacity="0.7"/>
+            <!-- Smoke/heat wisps -->
+            <path d="M24 14 C22 10 26 6 23 2" stroke="#7a5a10" stroke-width="1.8" fill="none" stroke-linecap="round" filter="url(#si4)" opacity="0.5"/>
+            <path d="M20 12 C18 8 22 5 19 1" stroke="#7a5a10" stroke-width="1.4" fill="none" stroke-linecap="round" filter="url(#si4)" opacity="0.35"/>
+            <path d="M28 13 C30 9 27 6 30 2" stroke="#7a5a10" stroke-width="1.4" fill="none" stroke-linecap="round" filter="url(#si4)" opacity="0.35"/>
+            <!-- Glow -->
+            <circle cx="24" cy="16" r="5" fill="#c4922a" opacity="0.2"/>
+            <circle cx="24" cy="16" r="3" fill="#c4922a" opacity="0.3"/>
+          </svg>
         </div>
+        <svg class="service-brush" width="100" height="80" viewBox="0 0 100 80" aria-hidden="true">
+          <path d="M10 68 C32 52 58 40 90 20" stroke="#8b1a1a" stroke-width="22" fill="none" stroke-linecap="round" opacity="0.05"/>
+        </svg>
         <h3 class="service-name"><span class="en-show">Moxibustion</span><span class="zh-show">艾灸</span></h3>
         <p class="service-zh" aria-hidden="true"><span class="en-show">艾灸</span></p>
         <p class="service-desc"><span class="en-show">Heat therapy using burning moxa to warm meridian points, stimulate circulation, and support the body's natural healing response.</span><span class="zh-show">使用艾条温热经络穴位，刺激血液循环，增强机体自然愈合能力。</span></p>
@@ -470,6 +538,15 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
     </div>
   </div>
 </section>
+
+<!-- BRUSH DIVIDER 2 -->
+<div class="brush-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 32" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <defs><filter id="bd2"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.7" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+    <path d="M0 8 C180 18 360 4 540 14 C720 24 900 6 1080 16 C1260 26 1380 10 1440 16 L1440 32 L0 32 Z" fill="#f2ebe0" filter="url(#bd2)"/>
+    <path d="M0 12 C240 4 480 20 720 10 C960 0 1200 18 1440 8" stroke="#a8c4a0" stroke-width="1.2" fill="none" filter="url(#bd2)" opacity="0.5"/>
+  </svg>
+</div>
 
 <!-- ABOUT -->
 <section class="about" id="about" aria-labelledby="about-heading">
@@ -486,13 +563,33 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
         <li class="cred-item"><span class="cred-dot" aria-hidden="true"></span><span class="en-show">Member, American Society of Acupuncturists</span><span class="zh-show">美国针灸师学会会员</span></li>
       </ul>
     </div>
-    <!-- To add her photo: replace the contents of .about-photo with
-         <img src="/dr-duan.jpg" alt="Dr. Duan"> and put the image in frontend/. -->
     <div class="about-visual" aria-hidden="true">
-      <div class="about-photo">
-        <svg class="about-photo-seal" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#8b1a1a"/><circle cx="14" cy="14" r="10" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="0.8"/><text x="14" y="18.5" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="11" fill="rgba(255,255,255,0.92)">和</text></svg>
-        <div class="about-photo-name">Dr. Duan, L.Ac.</div>
-        <div class="about-photo-sub"><span class="en-show">Duluth, Georgia</span><span class="zh-show">佐治亚州 达卢斯</span></div>
+      <div class="about-img-frame">
+        <!-- Ink wash mountain at bottom of photo frame -->
+        <svg class="about-frame-brush" viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><filter id="mtn"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.1" numOctaves="4" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12"/></filter></defs>
+          <path d="M0 120 C40 80 80 50 120 70 C140 80 160 40 180 55 C200 70 220 30 260 50 C300 70 330 85 360 75 L360 120 Z" fill="rgba(61,96,53,0.12)" filter="url(#mtn)"/>
+          <path d="M0 120 C60 90 100 70 150 85 C180 95 210 60 240 75 C270 90 310 100 360 90 L360 120 Z" fill="rgba(61,96,53,0.08)" filter="url(#mtn)"/>
+        </svg>
+      </div>
+      <!-- WAX SEAL -->
+      <div class="wax-seal" aria-hidden="true">
+        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="seal-shadow"><feDropShadow dx="2" dy="3" stdDeviation="4" flood-color="rgba(139,26,26,0.35)"/></filter>
+          </defs>
+          <!-- Seal body with irregular edge for wax feel -->
+          <path d="M40 4 C44 3 50 5 54 8 C58 11 61 10 64 13 C68 16 70 20 72 24 C74 28 76 32 76 37 C76 42 75 47 73 51 C71 55 68 59 64 62 C60 65 56 67 52 69 C48 71 44 72 40 72 C36 72 32 71 28 69 C24 67 20 65 16 62 C12 59 9 55 7 51 C5 47 4 42 4 37 C4 32 6 27 8 23 C10 19 13 15 17 12 C21 9 25 7 30 5 C34 3 37 4 40 4 Z" fill="#8b1a1a" filter="url(#seal-shadow)"/>
+          <!-- Inner ring -->
+          <circle cx="40" cy="38" r="26" fill="none" stroke="rgba(255,200,180,0.25)" stroke-width="1.2"/>
+          <!-- Main character -->
+          <text x="40" y="47" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="28" fill="rgba(255,220,200,0.9)" font-weight="300">和</text>
+          <!-- Small decorative marks -->
+          <circle cx="40" cy="15" r="2" fill="rgba(255,200,180,0.3)"/>
+          <circle cx="40" cy="61" r="2" fill="rgba(255,200,180,0.3)"/>
+          <circle cx="14" cy="38" r="2" fill="rgba(255,200,180,0.3)"/>
+          <circle cx="66" cy="38" r="2" fill="rgba(255,200,180,0.3)"/>
+        </svg>
       </div>
     </div>
   </div>
@@ -504,7 +601,14 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
     <p class="section-eyebrow" aria-hidden="true"><span class="en-show">How it works</span><span class="zh-show">就诊流程</span></p>
     <h2 class="section-title" id="process-heading"><span class="en-show">Your first visit</span><span class="zh-show">首次就诊</span></h2>
 
-    <ol class="process-row" aria-label="Steps for your first visit">
+    <!-- Brush stroke underline under heading -->
+    <svg viewBox="0 0 300 18" width="260" style="margin-bottom:2.5rem;display:block;" aria-hidden="true">
+      <defs><filter id="pbu"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.6" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+      <path d="M10 10 C60 6 120 12 180 8 C220 5 260 10 290 7" stroke="#3d6035" stroke-width="7" fill="none" stroke-linecap="round" filter="url(#pbu)" opacity="0.5"/>
+      <path d="M10 13 C70 10 140 15 200 11 C240 8 275 13 290 10" stroke="#7a5a10" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#pbu)" opacity="0.3"/>
+    </svg>
+
+    <ol class="process-brush-row" aria-label="Steps for your first visit" style="list-style:none;">
       <li class="process-step">
         <div class="step-kanji" aria-hidden="true">一</div>
         <h3 class="process-title"><span class="en-show">Book online or call</span><span class="zh-show">预约就诊</span></h3>
@@ -526,6 +630,13 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
         <p class="step-body"><span class="en-show">Leave with a clear plan — recommended follow-ups, herbal suggestions, and lifestyle guidance.</span><span class="zh-show">获得详细调理方案，包括复诊建议、草药配方及生活指导。</span></p>
       </li>
     </ol>
+
+    <!-- Brush stroke underline below steps -->
+    <svg viewBox="0 0 1100 20" style="display:block;width:100%;margin-top:2.5rem;" aria-hidden="true">
+      <defs><filter id="pu2"><feTurbulence type="fractalNoise" baseFrequency="0.01 0.5" numOctaves="3" seed="6" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+      <path d="M20 10 C200 5 400 14 600 8 C800 2 1000 13 1080 8" stroke="#a8c4a0" stroke-width="8" fill="none" stroke-linecap="round" filter="url(#pu2)" opacity="0.55"/>
+      <path d="M20 14 C220 10 440 17 660 12 C880 7 1020 15 1080 12" stroke="#c4922a" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#pu2)" opacity="0.25"/>
+    </svg>
   </div>
 </section>
 
@@ -649,8 +760,27 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
 
     </div>
 
+    <div class="call-banner" role="complementary" aria-label="Phone booking option">
+      <div>
+        <h3><span class="en-show">Prefer to call?</span><span class="zh-show">更喜欢电话预约？</span></h3>
+        <p><span class="en-show">Call anytime — we'll find a time that works.</span><span class="zh-show">随时致电 — 我们会为您安排合适的时间。</span></p>
+      </div>
+      <a href="tel:+17703108070" class="call-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.99 1.18 2 2 0 013 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        (770) 310-8070
+      </a>
+    </div>
   </div>
 </section>
+
+<!-- BRUSH DIVIDER 3 -->
+<div class="brush-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 24" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <defs><filter id="bd3"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.9" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+    <path d="M0 12 C200 4 400 18 600 8 C800 -2 1000 16 1200 8 C1320 3 1400 12 1440 9 L1440 24 L0 24 Z" fill="#faf6ef" filter="url(#bd3)"/>
+    <path d="M0 16 C300 8 600 20 900 12 C1100 6 1300 16 1440 11" stroke="#c4b89e" stroke-width="1" fill="none" filter="url(#bd3)" opacity="0.4"/>
+  </svg>
+</div>
 
 <!-- TESTIMONIALS -->
 <section class="testimonials" aria-labelledby="testimonials-heading">
@@ -717,6 +847,11 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
         </ul>
       </div>
     </div>
+    <!-- Ink brush stroke above copyright -->
+    <svg viewBox="0 0 1100 16" style="display:block;width:100%;margin-bottom:1.5rem;" aria-hidden="true">
+      <defs><filter id="fu"><feTurbulence type="fractalNoise" baseFrequency="0.015 0.6" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+      <path d="M10 8 C200 3 440 12 660 6 C880 0 1020 9 1090 6" stroke="rgba(255,255,255,0.12)" stroke-width="8" fill="none" stroke-linecap="round" filter="url(#fu)"/>
+    </svg>
     <div class="footer-bottom">
       <span>© 2026 Harmony Acupuncture &amp; Wellness · hatcm.com</span>
       <span>
