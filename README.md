@@ -1,4 +1,4 @@
-# Harmony Acupuncture & Wellness (hatcm.com)
+# Harmony Acupuncture & TCM (hatcm.com)
 
 Bilingual (English / 中文) website for Dr. Duan's acupuncture clinic in Duluth, GA,
 with online booking that reads and writes her Google Calendar.
