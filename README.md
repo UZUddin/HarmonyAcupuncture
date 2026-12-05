@@ -6,7 +6,6 @@ with online booking that reads and writes her Google Calendar.
 | Doc | For |
 |---|---|
 | `README.md` (this file) | Developers: how it works, setup, security |
-| `HANDOFF.md` | Umamah: setup and ownership transfer checklist |
 | `FOR-DR-DUAN.md` | Dr. Duan: one-time setup, day-to-day use, what to verify, and her online listings |
 
 ## Stack
@@ -62,7 +61,8 @@ with online booking that reads and writes her Google Calendar.
   Google Calendar show up on the Staff page.
 - Staff page: adding busy time cuts it out of overlapping free time (before
   and after pieces); adding free time skips anything already busy.
-  Overlapping free time is allowed.
+  Overlapping free time is allowed. Tapping a free-time label edits its
+  hours (`PATCH /api/admin/open-time/:id`, free-time events only).
 
 ## Timezone
 Netlify Functions run in UTC. All dates and times are converted to/from the
