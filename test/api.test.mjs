@@ -18,7 +18,8 @@ const ORIGIN = 'https://hatcm.com';
 let events;
 let nextId;
 function makeFake() {
-  const inRange = (e, min, max) => new Date(e.start.dateTime) < new Date(max) && new Date(e.end.dateTime) > new Date(min);
+  const t = (x) => (x.dateTime ? new Date(x.dateTime) : zonedToUtc(x.date, '00:00'));
+  const inRange = (e, min, max) => t(e.start) < new Date(max) && t(e.end) > new Date(min);
   return {
     freebusy: {
       query: async ({ requestBody }) => {
@@ -35,7 +36,7 @@ function makeFake() {
           const [k, v] = privateExtendedProperty.split('=');
           items = items.filter((e) => e.extendedProperties?.private?.[k] === v);
         }
-        return { data: { items: items.sort((a, b) => a.start.dateTime.localeCompare(b.start.dateTime)) } };
+        return { data: { items: items.sort((a, b) => t(a.start) - t(b.start)) } };
       },
       get: async ({ eventId }) => {
         const e = events.find((x) => x.id === eventId);
@@ -288,4 +289,76 @@ test('free time keeps working for booking after a split', async () => {
   await addBusy('10:00', '10:30');
   const res = await handleSlots(req('GET', `/api/bookings/slots?date=${DAY}&service=follow_up`), NOW);
   assert.deepEqual((await res.json()).openSlots.map(fmt), ['9:00 AM', '10:30 AM', '11:00 AM']);
+});
+
+// ---------- "Work" events from Google Calendar count as free time ----------
+function googleEvent(summary, date, start, end, extra = {}) {
+  events.push({
+    id: `g${nextId++}`,
+    summary,
+    start: { dateTime: zonedToUtc(date, start).toISOString() },
+    end: { dateTime: zonedToUtc(date, end).toISOString() },
+    ...extra, // Google Calendar events are Busy unless set to Free
+  });
+}
+const slotsFor = async (service = 'follow_up') =>
+  (await (await handleSlots(req('GET', `/api/bookings/slots?date=${DAY}&service=${service}`), NOW)).json()).openSlots.map(fmt);
+
+test('an event titled "Work" in Google Calendar opens time and does not block itself', async () => {
+  googleEvent('Work', DAY, '09:00', '11:00');
+  assert.deepEqual(await slotsFor(), ['9:00 AM', '9:30 AM', '10:00 AM']);
+  const day = await (await admin('GET', `/day?date=${DAY}`)).json();
+  assert.equal(day.events[0].isOpenOverride, true);
+});
+
+test('title match ignores case and spaces, and works in Chinese', async () => {
+  for (const title of ['  WORK ', 'work', '工作']) {
+    events = [];
+    googleEvent(title, DAY, '09:00', '10:00');
+    assert.deepEqual(await slotsFor(), ['9:00 AM'], title);
+  }
+});
+
+test('"Work dinner" or "Work call" do NOT open time (they stay busy)', async () => {
+  googleEvent('Work dinner', DAY, '09:00', '11:00');
+  assert.deepEqual(await slotsFor(), []);
+  openWindow(DAY, '09:00', '12:00');
+  googleEvent('Work call', DAY, '11:00', '11:30');
+  // Free 9-12, but 9-11 dinner and 11-11:30 call are busy; 11:30-12 is too short for 45 min.
+  assert.deepEqual(await slotsFor(), []);
+  assert.deepEqual(await slotsFor('initial_consultation'), []);
+});
+
+test('busy events inside a "Work" block still block those times', async () => {
+  googleEvent('Work', DAY, '09:00', '12:00');
+  googleEvent('Dentist', DAY, '10:00', '10:30');
+  assert.deepEqual(await slotsFor(), ['9:00 AM', '10:30 AM', '11:00 AM']);
+});
+
+test('Free, all-day, and declined events do not block booking', async () => {
+  openWindow(DAY, '09:00', '10:00');
+  googleEvent('Optional webinar', DAY, '09:00', '10:00', { transparency: 'transparent' });
+  googleEvent('Meeting I declined', DAY, '09:00', '10:00', { attendees: [{ self: true, responseStatus: 'declined' }] });
+  events.push({ id: 'bday', summary: "Baba's Birthday", start: { date: DAY }, end: { date: '2026-12-09' }, transparency: 'transparent' });
+  assert.deepEqual(await slotsFor(), ['9:00 AM']);
+});
+
+test('an all-day "Work" event does not open the whole day', async () => {
+  events.push({ id: 'allday', summary: 'Work', start: { date: DAY }, end: { date: '2026-12-09' } });
+  assert.deepEqual(await slotsFor(), []);
+});
+
+test('a booking inside a "Work" block is accepted', async () => {
+  googleEvent('Work', DAY, '09:00', '12:00');
+  const res = await handleBook(req('POST', '/api/bookings', { body: booking({ starts_at: zonedToUtc(DAY, '09:00').toISOString() }) }), NOW);
+  assert.equal(res.status, 201);
+  assert.deepEqual(await slotsFor(), ['10:00 AM', '10:30 AM', '11:00 AM']);
+});
+
+test('Staff page busy time splits a Google "Work" event too, keeping the name', async () => {
+  googleEvent('Work', DAY, '09:00', '17:00');
+  await addBusy('12:00', '13:00');
+  const day = await (await admin('GET', `/day?date=${DAY}`)).json();
+  const work = day.events.filter((e) => e.summary === 'Work').map((e) => `${fmt(e.start)}-${fmt(e.end)}`);
+  assert.deepEqual(work, ['9:00 AM-12:00 PM', '1:00 PM-5:00 PM']);
 });
