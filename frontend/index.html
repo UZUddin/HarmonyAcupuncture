@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Harmony Acupuncture & Wellness — Atlanta, GA</title>
+<title>Harmony Acupuncture &amp; TCM | Acupuncture &amp; Chinese Medicine in Duluth, GA</title>
+<meta name="description" content="Dr. Azure Duan, licensed acupuncturist in Duluth, GA since 2010. Acupuncture, herbal medicine, tui na, cupping, gua sha and tai ji quan classes. Book online or call (770) 310-8070." />
+<meta property="og:title" content="Harmony Acupuncture &amp; TCM, Duluth GA" />
+<meta property="og:description" content="Acupuncture and Traditional Chinese Medicine with Dr. Azure Duan. Book online." />
+<meta property="og:image" content="https://hatcm.com/clinic.jpg" />
+<meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -122,7 +127,7 @@ section { padding: 5.5rem 3rem; position: relative; }
 .services { background: var(--cream); }
 .services-inner { max-width: 1100px; margin: 0 auto; }
 .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
-.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .service-card {
   background: #fff; padding: 2rem 1.75rem;
   border: 1px solid var(--border); border-radius: 2px;
@@ -277,8 +282,16 @@ section { padding: 5.5rem 3rem; position: relative; }
 .visit-photo { position: relative; aspect-ratio: 1; border: 1px solid var(--stone); border-radius: 2px; overflow: hidden; background: #e8dfd0; }
 .visit-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .visit-address { font-style: normal; font-size: 17px; line-height: 1.7; color: var(--ink); margin-bottom: 0.75rem; }
+.visit-complex { display: block; font-size: 13px; color: var(--text-muted); letter-spacing: 0.04em; margin-bottom: 4px; }
 .visit-note { font-size: 14px; color: var(--text-muted); margin-bottom: 1.75rem; }
 .visit-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.visit-rooms { max-width: 960px; margin: 3rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.visit-room { margin: 0; }
+.visit-room img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; display: block; border: 1px solid var(--stone); border-radius: 2px; }
+.visit-room figcaption { font-size: 13px; color: var(--text-muted); margin-top: 8px; letter-spacing: 0.03em; }
+.test-more { text-align: center; margin-top: 2rem; font-size: 14px; }
+.test-more a { color: var(--sage-dark); text-decoration: none; border-bottom: 1px solid var(--sage-mid); padding-bottom: 2px; }
+.test-more a:hover { color: var(--sage); }
 .test-inner { max-width: 1100px; margin: 0 auto; }
 .test-header { text-align: center; margin-bottom: 3rem; }
 .test-header .section-body { margin: 0 auto; }
@@ -315,6 +328,8 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
   .intro-quote { border-left: none; border-top: 1px solid var(--sage-mid); padding-left: 0; padding-top: 1.5rem; }
   .about-inner { grid-template-columns: 1fr; gap: 3rem; } .about-visual { order: -1; } .about-img-frame { max-width: 260px; } .wax-seal { transform: scale(0.75); right: -10px; bottom: -14px; }
   .booking-options { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .visit-rooms { margin-top: 2rem; }
   .visit-inner { grid-template-columns: 1fr; gap: 2rem; } .visit-photo { max-width: 320px; }
   .date-grid { grid-template-columns: repeat(2, 1fr); }
   .test-grid { grid-template-columns: 1fr; } .process-brush-row { flex-direction: column; } .process-step::after { display: none; }
@@ -322,6 +337,8 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
   .call-banner { flex-direction: column; text-align: center; }
 }
 @media (max-width: 520px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .visit-rooms { grid-template-columns: 1fr; }
   nav { padding: 0 1rem; }
   .nav-logo { font-size: 17px; gap: 8px; }
   .nav-cta { display: none; }
@@ -498,7 +515,48 @@ html.js .reveal.in { opacity: 1; transform: none; }
         <p class="service-zh" aria-hidden="true"><span class="en-show">针灸</span></p>
         <p class="service-desc"><span class="en-show">Targeted needle therapy to relieve pain, reduce stress, and restore the natural flow of Qi through your body's meridian pathways.</span><span class="zh-show">通过精准的针刺疗法，缓解疼痛、减轻压力，恢复经络中气的自然流通。</span></p>
       </article>
-
+      <!-- HERBAL -->
+      <article class="service-card" role="listitem">
+        <div class="service-icon-wrap">
+          <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><filter id="si3" filterUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
+            <!-- Bamboo-style herb -->
+            <path d="M24 44 C24 36 23.5 28 24 20 C24.5 12 24 6 24 4" stroke="#3d6035" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#si3)"/>
+            <path d="M24 32 C30 28 36 24 40 18" stroke="#3d6035" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#si3)"/>
+            <path d="M24 22 C18 18 12 14 8 8" stroke="#3d6035" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#si3)"/>
+            <path d="M24 14 C28 10 32 8 36 6" stroke="#3d6035" stroke-width="1.5" fill="none" stroke-linecap="round" filter="url(#si3)" opacity="0.7"/>
+            <circle cx="40" cy="18" r="4" fill="#3d6035" opacity="0.3" filter="url(#si3)"/>
+            <circle cx="8" cy="8" r="3.5" fill="#3d6035" opacity="0.25" filter="url(#si3)"/>
+          </svg>
+        </div>
+        <svg class="service-brush" width="100" height="80" viewBox="0 0 100 80" aria-hidden="true">
+          <path d="M8 65 C28 50 55 38 92 18" stroke="#3d6035" stroke-width="25" fill="none" stroke-linecap="round" opacity="0.05"/>
+        </svg>
+        <h3 class="service-name"><span class="en-show">Herbal medicine</span><span class="zh-show">中草药</span></h3>
+        <p class="service-zh" aria-hidden="true"><span class="en-show">草药</span></p>
+        <p class="service-desc"><span class="en-show">Custom herbal formulas sourced from traditional Chinese pharmacopoeia, prescribed to complement your acupuncture treatment plan.</span><span class="zh-show">根据传统中医药方，为您量身定制草药配方，配合针灸疗程使用。</span></p>
+      </article>
+      <!-- TUI NA -->
+      <article class="service-card" role="listitem">
+        <div class="service-icon-wrap">
+          <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><filter id="si5" filterUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
+            <!-- Skin -->
+            <path d="M6 44 C14 42.5 34 42.5 42 44" stroke="#a8c4a0" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#si5)" opacity="0.7"/>
+            <!-- Open palm pressing down -->
+            <path d="M16 25 C15 33 18.5 39.5 25 39.5 C31.5 39.5 34.5 33 33.5 25" stroke="#3d6035" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#si5)"/>
+            <path d="M18 24 C18 18 18.3 13 18.8 9.5 M22.8 23 C22.8 16 23.1 10.5 23.6 7 M27.4 23 C27.4 17 27.7 11.5 28.2 8.5 M31.6 24.5 C31.8 20 32.2 16 32.8 13.5" stroke="#3d6035" stroke-width="3.2" fill="none" stroke-linecap="round" filter="url(#si5)" opacity="0.9"/>
+            <path d="M16.2 28 C13 26.5 10.5 25 9.5 21.5" stroke="#3d6035" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#si5)" opacity="0.9"/>
+            <circle cx="25" cy="32" r="2.2" fill="#7a5a10" opacity="0.55"/>
+          </svg>
+        </div>
+        <svg class="service-brush" width="100" height="80" viewBox="0 0 100 80" aria-hidden="true">
+          <path d="M10 68 C32 52 58 40 90 20" stroke="#3d6035" stroke-width="22" fill="none" stroke-linecap="round" opacity="0.05"/>
+        </svg>
+        <h3 class="service-name"><span class="en-show">Tui na</span><span class="zh-show">推拿</span></h3>
+        <p class="service-zh" aria-hidden="true"><span class="en-show">推拿</span></p>
+        <p class="service-desc"><span class="en-show">Therapeutic Chinese massage that works muscles, joints and acupoints to ease pain, release tension and improve circulation.</span><span class="zh-show">中医推拿按摩，以手法作用于肌肉、关节和穴位，缓解疼痛，放松紧张，促进血液循环。</span></p>
+      </article>
       <!-- CUPPING -->
       <article class="service-card" role="listitem">
         <div class="service-icon-wrap">
@@ -522,53 +580,47 @@ html.js .reveal.in { opacity: 1; transform: none; }
         <p class="service-zh" aria-hidden="true"><span class="en-show">拔罐</span></p>
         <p class="service-desc"><span class="en-show">Traditional suction cup therapy that increases circulation, releases muscle tension, and supports deep tissue healing.</span><span class="zh-show">传统拔罐疗法，促进血液循环，缓解肌肉紧张，支持深层组织愈合。</span></p>
       </article>
-
-      <!-- HERBAL -->
+      <!-- GUA SHA -->
       <article class="service-card" role="listitem">
         <div class="service-icon-wrap">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs><filter id="si3" filterUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
-            <!-- Bamboo-style herb -->
-            <path d="M24 44 C24 36 23.5 28 24 20 C24.5 12 24 6 24 4" stroke="#3d6035" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#si3)"/>
-            <path d="M24 32 C30 28 36 24 40 18" stroke="#3d6035" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#si3)"/>
-            <path d="M24 22 C18 18 12 14 8 8" stroke="#3d6035" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#si3)"/>
-            <path d="M24 14 C28 10 32 8 36 6" stroke="#3d6035" stroke-width="1.5" fill="none" stroke-linecap="round" filter="url(#si3)" opacity="0.7"/>
-            <circle cx="40" cy="18" r="4" fill="#3d6035" opacity="0.3" filter="url(#si3)"/>
-            <circle cx="8" cy="8" r="3.5" fill="#3d6035" opacity="0.25" filter="url(#si3)"/>
-          </svg>
-        </div>
-        <svg class="service-brush" width="100" height="80" viewBox="0 0 100 80" aria-hidden="true">
-          <path d="M8 65 C28 50 55 38 92 18" stroke="#3d6035" stroke-width="25" fill="none" stroke-linecap="round" opacity="0.05"/>
-        </svg>
-        <h3 class="service-name"><span class="en-show">Herbal medicine</span><span class="zh-show">中草药</span></h3>
-        <p class="service-zh" aria-hidden="true"><span class="en-show">草药</span></p>
-        <p class="service-desc"><span class="en-show">Custom herbal formulas sourced from traditional Chinese pharmacopoeia, prescribed to complement your acupuncture treatment plan.</span><span class="zh-show">根据传统中医药方，为您量身定制草药配方，配合针灸疗程使用。</span></p>
-      </article>
-
-      <!-- MOXIBUSTION -->
-      <article class="service-card" role="listitem">
-        <div class="service-icon-wrap">
-          <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs><filter id="si4" filterUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
-            <!-- Moxa stick -->
-            <path d="M24 40 L24 16" stroke="#8b1a1a" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#si4)" opacity="0.7"/>
-            <!-- Smoke/heat wisps -->
-            <path d="M24 14 C22 10 26 6 23 2" stroke="#7a5a10" stroke-width="1.8" fill="none" stroke-linecap="round" filter="url(#si4)" opacity="0.5"/>
-            <path d="M20 12 C18 8 22 5 19 1" stroke="#7a5a10" stroke-width="1.4" fill="none" stroke-linecap="round" filter="url(#si4)" opacity="0.35"/>
-            <path d="M28 13 C30 9 27 6 30 2" stroke="#7a5a10" stroke-width="1.4" fill="none" stroke-linecap="round" filter="url(#si4)" opacity="0.35"/>
-            <!-- Glow -->
-            <circle cx="24" cy="16" r="5" fill="#c4922a" opacity="0.2"/>
-            <circle cx="24" cy="16" r="3" fill="#c4922a" opacity="0.3"/>
+            <defs><filter id="si6" filterUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
+            <!-- Skin -->
+            <path d="M5 44 C14 42.5 34 42.5 43 44" stroke="#a8c4a0" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#si6)" opacity="0.7"/>
+            <!-- Jade scraping stone -->
+            <path d="M11 31 C13 21 25 11.5 36 11 C38.5 11 39.5 13 38.5 15.5 C34.5 24 24 32 14 34.5 C11.8 35 10.6 33.2 11 31 Z" stroke="#3d6035" stroke-width="2.2" fill="#3d6035" fill-opacity="0.12" stroke-linejoin="round" filter="url(#si6)"/>
+            <path d="M16 28 C20 22 26 17.5 32 15.5" stroke="#3d6035" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.35"/>
+            <!-- Scraping marks -->
+            <path d="M15 41 L22 37.5 M21 42 L28 38.5 M27 42.3 L34 38.8" stroke="#8b1a1a" stroke-width="1.6" fill="none" stroke-linecap="round" filter="url(#si6)" opacity="0.4"/>
           </svg>
         </div>
         <svg class="service-brush" width="100" height="80" viewBox="0 0 100 80" aria-hidden="true">
           <path d="M10 68 C32 52 58 40 90 20" stroke="#8b1a1a" stroke-width="22" fill="none" stroke-linecap="round" opacity="0.05"/>
         </svg>
-        <h3 class="service-name"><span class="en-show">Moxibustion</span><span class="zh-show">艾灸</span></h3>
-        <p class="service-zh" aria-hidden="true"><span class="en-show">艾灸</span></p>
-        <p class="service-desc"><span class="en-show">Heat therapy using burning moxa to warm meridian points, stimulate circulation, and support the body's natural healing response.</span><span class="zh-show">使用艾条温热经络穴位，刺激血液循环，增强机体自然愈合能力。</span></p>
+        <h3 class="service-name"><span class="en-show">Gua sha (scraping)</span><span class="zh-show">刮痧</span></h3>
+        <p class="service-zh" aria-hidden="true"><span class="en-show">刮痧</span></p>
+        <p class="service-desc"><span class="en-show">Gentle scraping along the skin with a smooth tool to release muscle tension, ease stagnation and support recovery.</span><span class="zh-show">用光滑的刮痧板轻刮皮肤，舒缓肌肉紧张，疏通淤滞，促进身体恢复。</span></p>
       </article>
-
+      <!-- TAI JI QUAN -->
+      <article class="service-card" role="listitem">
+        <div class="service-icon-wrap">
+          <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><filter id="si7" filterUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
+            <!-- Open brush circle (enso) -->
+            <path d="M27 6.3 C36 7.8 42 15.5 42 24 C42 34 34 42 24 42 C14 42 6 34 6 24 C6 15 12.5 7.8 21.5 6.3" stroke="#3d6035" stroke-width="2.6" fill="none" stroke-linecap="round" filter="url(#si7)"/>
+            <!-- Flowing yin-yang line -->
+            <path d="M24 7 C33 7 33 24 24 24 C15 24 15 41 24 41" stroke="#3d6035" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#si7)" opacity="0.85"/>
+            <circle cx="24" cy="15.5" r="2.3" fill="#7a5a10" opacity="0.8"/>
+            <circle cx="24" cy="32.5" r="2.3" fill="none" stroke="#3d6035" stroke-width="1.4" opacity="0.8"/>
+          </svg>
+        </div>
+        <svg class="service-brush" width="100" height="80" viewBox="0 0 100 80" aria-hidden="true">
+          <path d="M10 68 C32 52 58 40 90 20" stroke="#7a5a10" stroke-width="22" fill="none" stroke-linecap="round" opacity="0.05"/>
+        </svg>
+        <h3 class="service-name"><span class="en-show">Tai ji quan classes</span><span class="zh-show">太极拳课程</span></h3>
+        <p class="service-zh" aria-hidden="true"><span class="en-show">太极拳</span></p>
+        <p class="service-desc"><span class="en-show">Slow, flowing movement for balance, strength and calm, for health maintenance at any age. Call to ask about class times.</span><span class="zh-show">舒缓流畅的动作，增强平衡、力量与身心宁静，适合各年龄段养生保健。欢迎致电咨询上课时间。</span></p>
+      </article>
     </div>
   </div>
 </section>
@@ -733,7 +785,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
             </button>
             <button class="apt-type-btn" data-service="special" aria-pressed="false" onclick="selectAptType(this)">
               <div class="apt-type-dot" aria-hidden="true"></div>
-              <div><div class="apt-type-name"><span class="en-show">Special Appointment</span><span class="zh-show">特殊预约</span></div><div class="apt-type-desc"><span class="en-show">Cupping, moxibustion, gua sha</span><span class="zh-show">拔罐、艾灸、刮痧</span></div></div>
+              <div><div class="apt-type-name"><span class="en-show">Special Appointment</span><span class="zh-show">特殊预约</span></div><div class="apt-type-desc"><span class="en-show">Cupping, gua sha, tui na</span><span class="zh-show">拔罐、刮痧、推拿</span></div></div>
             </button>
           </div>
           <button type="button" class="big-next-btn" onclick="goToStep(2)"><span class="en-show">Next</span><span class="zh-show">下一步</span> →</button>
@@ -841,6 +893,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
         <p class="test-author">— Rocky H.</p>
       </article>
     </div>
+    <p class="test-more"><a href="https://www.yelp.com/biz/harmony-acupuncture-and-tcm-duluth" target="_blank" rel="noopener"><span class="en-show">Read more reviews on Yelp</span><span class="zh-show">在 Yelp 上查看更多评价</span> →</a></p>
   </div>
 </section>
 
@@ -848,12 +901,13 @@ html.js .reveal.in { opacity: 1; transform: none; }
 <section class="visit" id="visit" aria-labelledby="visit-heading">
   <div class="visit-inner">
     <div class="visit-photo">
-      <img src="/clinic.jpg" alt="Harmony Acupuncture &amp; Wellness clinic building in Duluth, GA" width="348" height="348" loading="lazy" />
+      <img src="/clinic.jpg" alt="Harmony Acupuncture &amp; TCM clinic building in Duluth, GA" width="348" height="348" loading="lazy" />
     </div>
     <div>
       <p class="section-eyebrow" aria-hidden="true"><span class="en-show">Visit the clinic</span><span class="zh-show">诊所位置</span></p>
       <h2 class="section-title" id="visit-heading"><span class="en-show">Find us in Duluth</span><span class="zh-show">欢迎来访</span></h2>
       <address class="visit-address">
+        <span class="visit-complex"><span class="en-show">In the Village at Rogers Bridge</span><span class="zh-show">位于 Village at Rogers Bridge</span></span>
         2760 Peachtree Industrial Blvd<br>
         <span class="en-show">Suite E, Duluth, GA 30097</span><span class="zh-show">E室, 达卢斯, GA 30097</span>
       </address>
@@ -864,6 +918,16 @@ html.js .reveal.in { opacity: 1; transform: none; }
       </div>
     </div>
   </div>
+  <div class="visit-rooms">
+    <figure class="visit-room">
+      <img src="/waiting-room.jpg" alt="Waiting room with a sofa and floral artwork" width="533" height="400" loading="lazy" />
+      <figcaption><span class="en-show">Waiting room</span><span class="zh-show">候诊区</span></figcaption>
+    </figure>
+    <figure class="visit-room">
+      <img src="/treatment-room.jpg" alt="Treatment room with a treatment table and heat lamps" width="533" height="400" loading="lazy" />
+      <figcaption><span class="en-show">Treatment room</span><span class="zh-show">治疗室</span></figcaption>
+    </figure>
+  </div>
 </section>
 
 <!-- FOOTER -->
@@ -873,7 +937,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
       <div class="footer-brand">
         <div class="logo">
           <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#8b1a1a" opacity="0.8"/><text x="14" y="18.5" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="11" fill="rgba(255,255,255,0.9)">和</text></svg>
-          <span class="en-show">Harmony Acupuncture &amp; Wellness</span>
+          <span class="en-show">Harmony Acupuncture &amp; TCM</span>
           <span class="zh-show">和谐针灸健康中心</span>
         </div>
         <p><span class="en-show">Traditional Chinese Medicine in Duluth, Georgia.</span><span class="zh-show">坐落于佐治亚州达卢斯的传统中医诊所。</span></p>
@@ -882,9 +946,11 @@ html.js .reveal.in { opacity: 1; transform: none; }
         <h2><span class="en-show">Services</span><span class="zh-show">服务</span></h2>
         <ul>
           <li><a href="#services"><span class="en-show">Acupuncture</span><span class="zh-show">针灸</span></a></li>
-          <li><a href="#services"><span class="en-show">Cupping therapy</span><span class="zh-show">拔罐</span></a></li>
           <li><a href="#services"><span class="en-show">Herbal medicine</span><span class="zh-show">中草药</span></a></li>
-          <li><a href="#services"><span class="en-show">Moxibustion</span><span class="zh-show">艾灸</span></a></li>
+          <li><a href="#services"><span class="en-show">Tui na</span><span class="zh-show">推拿</span></a></li>
+          <li><a href="#services"><span class="en-show">Cupping</span><span class="zh-show">拔罐</span></a></li>
+          <li><a href="#services"><span class="en-show">Gua sha</span><span class="zh-show">刮痧</span></a></li>
+          <li><a href="#services"><span class="en-show">Tai ji quan classes</span><span class="zh-show">太极拳课程</span></a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -910,7 +976,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
       <path d="M10 8 C200 3 440 12 660 6 C880 0 1020 9 1090 6" stroke="rgba(255,255,255,0.12)" stroke-width="8" fill="none" stroke-linecap="round" filter="url(#fu)"/>
     </svg>
     <div class="footer-bottom">
-      <span>© 2026 Harmony Acupuncture &amp; Wellness · hatcm.com</span>
+      <span>© 2026 Harmony Acupuncture &amp; TCM · hatcm.com</span>
       <span>
         <a href="#"><span class="en-show">Privacy policy</span><span class="zh-show">隐私政策</span></a>
         &nbsp;·&nbsp;
@@ -1053,7 +1119,7 @@ function goToStep(step) {
 }
 
 // ---------- Confirmation screen + "Add to calendar" ----------
-const CLINIC_NAME = 'Harmony Acupuncture & Wellness';
+const CLINIC_NAME = 'Harmony Acupuncture & TCM';
 const CLINIC_ADDRESS = '2760 Peachtree Industrial Blvd, Suite E, Duluth, GA 30097';
 const CLINIC_PHONE = '(770) 310-8070';
 const SERVICE_MINUTES = { initial_consultation: 75, follow_up: 45, special: 60 };
@@ -1300,7 +1366,7 @@ function selectAptType(el) {
 // Gentle fade-up for sections as they scroll into view.
 (function () {
   const targets = document.querySelectorAll(
-    '.intro-strip, .services-header, .service-card, .about-inner > *, .process-inner > .section-eyebrow, .process-inner > .section-title, .process-step, .booking-header, .booking-option-card, .call-banner, .test-header, .test-card, .visit-inner > *'
+    '.intro-strip, .services-header, .service-card, .about-inner > *, .process-inner > .section-eyebrow, .process-inner > .section-title, .process-step, .booking-header, .booking-option-card, .call-banner, .test-header, .test-card, .visit-inner > *, .visit-room'
   );
   if (!('IntersectionObserver' in window)) return;
   const siblingIndex = (el) => Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal')).indexOf(el);
