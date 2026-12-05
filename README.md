@@ -1,4 +1,13 @@
-# Harmony Acupuncture Website: Structure & Security
+# Harmony Acupuncture & Wellness (hatcm.com)
+
+Bilingual (English / 中文) website for Dr. Duan's acupuncture clinic in Duluth, GA,
+with online booking that reads and writes her Google Calendar.
+
+| Doc | For |
+|---|---|
+| `README.md` (this file) | Developers: how it works, setup, security |
+| `HANDOFF.md` | Umamah: setup and ownership transfer checklist |
+| `FOR-DR-DUAN.md` | Dr. Duan: one-time setup and day-to-day use |
 
 ## Stack
 - **One Netlify site** serves both the static website and the booking API.
@@ -14,28 +23,26 @@
 ├── netlify.toml                 build config, security headers
 ├── package.json                 deps: @googleapis/calendar, zod
 ├── frontend/
-│   ├── index.html               public site + 3-step booking form
-│   └── harmony-calendar-helper.html   "Staff" page (Schedule Helper)
+│   ├── index.html               public site + 3-step booking form + confirmation
+│   └── harmony-calendar-helper.html   "Staff" page (footer link): schedule + patient details
 ├── netlify/functions/           one file per endpoint, each with its own rate limit
 │   ├── slots.mjs                GET  /api/bookings/slots   60 req/min per IP
 │   ├── book.mjs                 POST /api/bookings         5 req/3 min per IP
 │   ├── admin.mjs                     /api/admin/*          90 req/min per IP
 │   └── health.mjs               GET  /api/health           20 req/min per IP
 ├── lib/
-│   ├── calendar.mjs             all Google Calendar calls
+│   ├── calendar.mjs             all Google Calendar calls; what counts as free/busy
 │   ├── bookings.mjs             slot math + public booking
-│   ├── admin.mjs                Schedule Helper routes
+│   ├── admin.mjs                Staff page routes
+│   ├── windows.mjs              interval math (busy time splits free time)
 │   ├── time.mjs                 clinic-timezone conversions
 │   └── http.mjs                 JSON responses, origin check, error handling
-├── test/api.test.mjs            runs on every deploy (fake calendar, no credentials)
-├── HANDOFF.md                   setup + ownership transfer checklist
-├── SETUP-FOR-DR-DUAN.md         her one-time steps
-└── HOW-IT-WORKS-FOR-HER.md      her day-to-day guide
+└── test/api.test.mjs            runs on every deploy (fake calendar, no credentials)
 ```
 
 ## How booking works
 - She has **no fixed weekly hours**. Availability comes only from free-time
-  events: ones added in the Schedule Helper (tagged
+  events: ones added in the Staff page (tagged
   `harmonyType=open_override`, marked Free/transparent), or any timed event
   titled exactly "Work" / "工作" (`OPEN_TITLES` in `lib/calendar.mjs`), so
   she can open time from Google Calendar alone. Free-time events never count
@@ -48,9 +55,14 @@
 - `POST /api/bookings` recomputes the offered slots server-side and refuses
   anything not on that list. So you can't book outside her hours by calling
   the API directly, and two people grabbing the same slot get a clear 409.
-- Patient bookings are tagged `harmonyType=patient_booking`, so the Schedule
-  Helper protects them even when the patient gave no email. (Older bookings
-  are recognized by having an attendee.)
+- Patient bookings are tagged `harmonyType=patient_booking`, so the Staff
+  page protects them even when the patient gave no email. (Older bookings
+  are recognized by having an attendee.) Patient details (phone, email,
+  concern) are read from the event description, so edits she makes in
+  Google Calendar show up on the Staff page.
+- Staff page: adding busy time cuts it out of overlapping free time (before
+  and after pieces); adding free time skips anything already busy.
+  Overlapping free time is allowed.
 
 ## Timezone
 Netlify Functions run in UTC. All dates and times are converted to/from the
@@ -63,7 +75,7 @@ the clinic timezone regardless of the visitor's device.
 |---|---|
 | `GOOGLE_SERVICE_ACCOUNT_KEY` | Full JSON key file, pasted as-is |
 | `GOOGLE_CALENDAR_ID` | Her calendar's email address. Never `primary`. |
-| `ADMIN_PASSCODE` | Schedule Helper passcode. Use 3-4 random words. |
+| `ADMIN_PASSCODE` | Staff page passcode. Use 3-4 random words. |
 | `GOOGLE_CLIENT_EMAIL` + `GOOGLE_PRIVATE_KEY` | Optional alternative to the JSON key if env size is an issue |
 | `CLINIC_TIMEZONE` | Optional, defaults to `America/New_York` |
 | `ALLOWED_ORIGINS` | Optional extra origins allowed to call the API (comma-separated) |
@@ -85,7 +97,7 @@ Copy `.env.example` to `.env` for `netlify dev`. Never commit `.env`.
 - **Validation (zod)** on every input. `<` and `>` are refused in names,
   notes, and labels, since those become calendar text shown in the Schedule
   Helper.
-- **Output escaping** in the Schedule Helper (`escapeHtml`) as a second,
+- **Output escaping** in the Staff page (`escapeHtml`) as a second,
   independent layer.
 - **Rate limits** enforced by Netlify per IP before the function runs (see table above).
 - **Origin check:** browser requests from other websites are refused (403).
@@ -93,7 +105,7 @@ Copy `.env.example` to `.env` for `netlify dev`. Never commit `.env`.
   It's a single shared passcode, a deliberate tradeoff since the page only
   manages scheduling, not health records. Stored in her browser's
   localStorage after first entry.
-- **Security headers** in `netlify.toml`; Schedule Helper is `noindex`.
+- **Security headers** in `netlify.toml`; Staff page is `noindex`.
 - **Generic errors** to visitors; details only in Netlify function logs.
 
 If the passcode leaks: change `ADMIN_PASSCODE` in Netlify and redeploy.

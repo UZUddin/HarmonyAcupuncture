@@ -158,12 +158,12 @@ section { padding: 5.5rem 3rem; position: relative; }
 /* PROCESS */
 .process { background: #fff; }
 .process-inner { max-width: 1100px; margin: 0 auto; }
-.process-brush-row { display: flex; align-items: center; gap: 0; margin-top: 3rem; }
+.process-brush-row { display: flex; align-items: flex-start; gap: 0; margin-top: 3rem; }
 .process-step { flex: 1; padding: 2rem 1.5rem; position: relative; }
 .process-step::after { content: ''; position: absolute; right: 0; top: 25%; height: 50%; width: 1px; background: var(--stone); }
 .process-step:last-child::after { display: none; }
-.step-kanji { font-family: 'Noto Serif SC', serif; font-size: 36px; color: var(--sage-mid); margin-bottom: 0.75rem; line-height: 1; }
-.step-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 0.75rem; }
+.step-kanji { font-family: 'Noto Serif SC', serif; font-size: 36px; color: var(--sage-mid); height: 44px; display: flex; align-items: center; margin-bottom: 0.75rem; line-height: 1; }
+.process-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; color: var(--ink); margin-bottom: 0.75rem; }
 .step-body { font-size: 13px; color: var(--text-secondary); line-height: 1.75; }
 .process-brush-underline { margin-top: 2.5rem; }
 
@@ -309,6 +309,12 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
   .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .call-banner { flex-direction: column; text-align: center; }
 }
+@media (max-width: 520px) {
+  nav { padding: 0 1rem; }
+  .nav-logo { font-size: 17px; gap: 8px; }
+  .nav-cta { display: none; }
+}
+
 </style>
 </head>
 <body>
@@ -605,22 +611,22 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
     <ol class="process-brush-row" aria-label="Steps for your first visit" style="list-style:none;">
       <li class="process-step">
         <div class="step-kanji" aria-hidden="true">一</div>
-        <h3 class="step-title"><span class="en-show">Book online or call</span><span class="zh-show">预约就诊</span></h3>
+        <h3 class="process-title"><span class="en-show">Book online or call</span><span class="zh-show">预约就诊</span></h3>
         <p class="step-body"><span class="en-show">Choose your appointment type and time online, or simply call us to schedule directly.</span><span class="zh-show">在线选择预约类型及时间，或直接致电预约。</span></p>
       </li>
       <li class="process-step">
         <div class="step-kanji" aria-hidden="true">二</div>
-        <h3 class="step-title"><span class="en-show">Health consultation</span><span class="zh-show">健康问诊</span></h3>
+        <h3 class="process-title"><span class="en-show">Health consultation</span><span class="zh-show">健康问诊</span></h3>
         <p class="step-body"><span class="en-show">We discuss your health history and perform tongue and pulse diagnosis to understand your body's patterns.</span><span class="zh-show">详细了解您的健康状况，进行舌诊与脉诊。</span></p>
       </li>
       <li class="process-step">
         <div class="step-kanji" aria-hidden="true">三</div>
-        <h3 class="step-title"><span class="en-show">Your treatment</span><span class="zh-show">接受治疗</span></h3>
+        <h3 class="process-title"><span class="en-show">Your treatment</span><span class="zh-show">接受治疗</span></h3>
         <p class="step-body"><span class="en-show">Relax while your personalized treatment is performed. Needles are hair-thin and most patients feel comfortable.</span><span class="zh-show">在轻松的环境中接受个性化治疗，大多数患者感觉舒适。</span></p>
       </li>
       <li class="process-step">
         <div class="step-kanji" aria-hidden="true">四</div>
-        <h3 class="step-title"><span class="en-show">Your care plan</span><span class="zh-show">调理方案</span></h3>
+        <h3 class="process-title"><span class="en-show">Your care plan</span><span class="zh-show">调理方案</span></h3>
         <p class="step-body"><span class="en-show">Leave with a clear plan — recommended follow-ups, herbal suggestions, and lifestyle guidance.</span><span class="zh-show">获得详细调理方案，包括复诊建议、草药配方及生活指导。</span></p>
       </li>
     </ol>

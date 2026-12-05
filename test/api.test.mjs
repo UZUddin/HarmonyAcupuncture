@@ -392,3 +392,32 @@ test('reschedule with only a start time keeps the appointment length', async () 
   assert.equal(fmt(appt.end.dateTime), '3:15 PM'); // still 75 minutes
   assert.equal(clinicDateOf(new Date(appt.start.dateTime)), '2026-12-09');
 });
+
+// ---------- editing free-time hours ----------
+test('free-time hours can be edited (Staff page free time and Google "Work" events)', async () => {
+  await addOpen('09:00', '15:00');
+  googleEvent('Work', '2026-12-09', '10:00', '14:00');
+  const staffWin = events.find((e) => e.extendedProperties?.private?.harmonyType === 'open_override');
+  const workEv = events.find((e) => e.summary === 'Work');
+
+  let res = await admin('PATCH', `/open-time/${staffWin.id}`, { body: { date: DAY, start_time: '08:30', end_time: '16:00' } });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await openWindowsOn(DAY), ['8:30 AM-4:00 PM']);
+
+  res = await admin('PATCH', `/open-time/${workEv.id}`, { body: { date: '2026-12-09', start_time: '11:00', end_time: '13:00' } });
+  assert.equal(res.status, 200);
+  assert.equal(fmt(workEv.start.dateTime), '11:00 AM');
+  assert.equal(workEv.summary, 'Work'); // name kept
+});
+
+test('editing free time: end before start is refused; appointments and busy events cannot be edited this way', async () => {
+  await addOpen('09:00', '12:00');
+  const win = events.find((e) => e.extendedProperties?.private?.harmonyType === 'open_override');
+  assert.equal((await admin('PATCH', `/open-time/${win.id}`, { body: { date: DAY, start_time: '12:00', end_time: '09:00' } })).status, 400);
+
+  await handleBook(req('POST', '/api/bookings', { body: booking({ starts_at: zonedToUtc(DAY, '09:00').toISOString() }) }), NOW);
+  const appt = events.find((e) => e.summary.includes('Mei Lin'));
+  assert.equal((await admin('PATCH', `/open-time/${appt.id}`, { body: { date: DAY, start_time: '10:00', end_time: '11:00' } })).status, 403);
+  busyBlock(DAY, '13:00', '14:00');
+  assert.equal((await admin('PATCH', `/open-time/busy-${DAY}-1300`, { body: { date: DAY, start_time: '13:00', end_time: '15:00' } })).status, 403);
+});

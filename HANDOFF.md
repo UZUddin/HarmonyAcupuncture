@@ -1,5 +1,7 @@
 # Handoff Checklist (for Umamah)
 
+Dr. Duan's side of this is in `FOR-DR-DUAN.md` (Part 1). Developer details are in `README.md`.
+
 Goal: everything runs under Dr. Duan's own accounts, nothing depends on you,
 and her part is as small as possible. **You do all the setup yourself first,
 get it working, then transfer ownership.**
@@ -17,6 +19,11 @@ What she ends up owning:
 ---
 
 ## Phase 1: Get it working (you, ~30 min)
+
+**Status (Dec 5, 2026):** steps 1 and 2 are done. The Netlify site is live,
+env vars are set (marked secret), and `/api/health` says connected, using
+Umamah's own calendar for testing. Next: step 3 (switch to her calendar)
+and step 4 (delete Render).
 
 ### 1. Google Cloud project (this becomes HERS later, so name it well)
 1. console.cloud.google.com, signed in as you → **New Project** → name it
@@ -47,14 +54,14 @@ What she ends up owning:
    about 2.4 KB, so this fits. If a deploy ever complains, use
    `GOOGLE_CLIENT_EMAIL` + `GOOGLE_PRIVATE_KEY` instead of the JSON (the code
    supports both).
-3. Merge this branch and let Netlify deploy. The build runs `npm test` first,
-   so a broken change can't go live.
+3. Deploy (Netlify deploys on every merge to `main`). The build runs
+   `npm test` first, so a broken change can't go live.
 4. Open `https://<site>/api/health`. You want `"calendar": "connected"`.
    If not, the `problem` field says which step is missing.
 5. Smoke test (see bottom of this file).
 
 ### 3. Switch to her calendar
-1. She shares her calendar with the robot email (Step 1 of her walkthrough).
+1. She shares her calendar with the robot email (`FOR-DR-DUAN.md`, Part 1, Step 1).
 2. Change `GOOGLE_CALENDAR_ID` to her email → **Deploys → Trigger deploy**.
 3. Check `/api/health` again, then do one real test booking and delete it.
 4. Remove the robot from YOUR calendar's sharing.
@@ -116,26 +123,28 @@ Ideally pick it with her so she can remember it.
 - [ ] Repo under her GitHub account
 - [ ] Netlify site under her Netlify account
 - [ ] Render service deleted
-- [ ] Contact info in `STRUCTURE.md` updated or removed, since there's no
+- [ ] Your contact info removed from the site and docs, since there's no
       ongoing support relationship
 
 ---
 
 ## Smoke test
 - [ ] `/api/health` says `"calendar": "connected"`
-- [ ] Schedule Helper (footer "Staff" link): log in, **Add free time** 9:00 to
-      12:00 tomorrow. It appears on Google Calendar at 9 to 12 (check the
-      time is right, not shifted by hours).
+- [ ] Staff page (footer "Staff" link): log in, **Add free time** 9:00 to
+      12:00 tomorrow. It appears on Google Calendar at 9 to 12 (not shifted by hours).
+- [ ] A Google Calendar event titled **Work** also opens booking for its hours.
 - [ ] Booking page: tomorrow shows slots from 9:00. A 75-minute Initial
       Consultation shows no slots after 10:30 (it has to finish by noon).
-- [ ] Book a test appointment without an email. It shows in the Schedule
-      Helper as **Patient** with Reschedule/Cancel buttons.
-- [ ] Add a busy event straight in Google Calendar inside the window. Those
-      times disappear from the booking page.
-- [ ] Try booking the same slot in two tabs. The second gets "no longer
-      available".
-- [ ] Cancel the test booking from the Schedule Helper.
+- [ ] Book a test appointment without an email. The "You're booked!" screen
+      appears, and both Add to calendar buttons work.
+- [ ] On the Staff page it shows inside the free-time bracket. Tapping it
+      shows phone and details; Reschedule keeps its length.
+- [ ] Add a busy event in Google Calendar inside the window. Those times
+      disappear from the booking page.
+- [ ] Try booking the same slot in two tabs. The second gets "no longer available".
+- [ ] Cancel the test booking from the Staff page.
 
-## Content still to add (from the earlier meeting notes)
-- [ ] Her photos (clinic, treatment room, her)
+## Content still to add
+- [ ] Her photo for the About section (see the comment above `.about-photo` in `frontend/index.html`)
+- [ ] Clinic / treatment room photos, if she has them
 - [ ] About / bio and TCM philosophy copy (have her talk it through, you draft)
