@@ -217,6 +217,21 @@ section { padding: 5.5rem 3rem; position: relative; }
 .date-btn .date-day { font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 4px; }
 .date-btn .date-num { font-size: 22px; font-weight: 600; color: var(--ink); display: block; font-family: 'Cormorant Garamond', serif; }
 
+/* Confirmation screen after booking */
+.confirm-check { width: 64px; height: 64px; border-radius: 50%; background: var(--sage); color: #fff; font-size: 34px; line-height: 64px; text-align: center; margin: 0 auto 1rem; }
+.confirm-title { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 500; color: var(--ink); text-align: center; margin-bottom: 0.5rem; }
+.confirm-sub { text-align: center; font-size: 16px; color: var(--text-secondary); margin-bottom: 1.5rem; }
+.confirm-details { background: var(--sage-light); border-radius: 8px; padding: 18px 20px; margin-bottom: 1.5rem; }
+.confirm-row { display: flex; gap: 12px; padding: 8px 0; font-size: 17px; color: var(--ink); }
+.confirm-row + .confirm-row { border-top: 1px solid rgba(0,0,0,0.06); }
+.confirm-row .confirm-label { min-width: 72px; font-size: 14px; color: var(--text-muted); padding-top: 2px; }
+.confirm-row a { color: var(--sage-dark); }
+.add-cal-heading { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 10px; text-align: center; }
+.add-cal-btn { display: block; width: 100%; padding: 15px; font-size: 16px; font-weight: 600; border-radius: 8px; border: 2px solid var(--sage); background: #fff; color: var(--sage-dark); text-align: center; text-decoration: none; cursor: pointer; font-family: 'Inter', sans-serif; margin-bottom: 10px; }
+.add-cal-btn:hover { background: var(--sage-light); }
+.confirm-note { font-size: 14px; color: var(--text-muted); text-align: center; margin-top: 1rem; }
+.confirm-note a { white-space: nowrap; }
+
 .booking-summary { background: var(--sage-light); border-radius: 6px; padding: 14px 16px; margin-bottom: 1.5rem; font-size: 15px; color: var(--ink-soft); text-align: center; }
 
 .apt-type-btn { display: flex; align-items: center; gap: 14px; padding: 18px 16px; border: 2px solid var(--border); border-radius: 8px; cursor: pointer; width: 100%; background: var(--cream); text-align: left; font-family: 'Inter', sans-serif; transition: all .15s; margin-bottom: 10px; }
@@ -719,6 +734,22 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
           <button type="button" class="big-back-btn" onclick="goToStep(2)">← <span class="en-show">Back</span><span class="zh-show">上一步</span></button>
           <p style="font-size:14px;color:var(--text-muted);margin-top:1.25rem;text-align:center;"><span class="en-show">Prefer to talk to someone?</span><span class="zh-show">更喜欢通话？</span> <a href="tel:+17703108070" style="color:var(--sage-dark);font-weight:600;">(770) 310-8070</a></p>
         </div>
+
+        <!-- DONE: shown after a successful booking. Filled in by showConfirmation(). -->
+        <div class="step-panel" id="step-panel-done" tabindex="-1" aria-live="polite">
+          <div class="confirm-check" aria-hidden="true">✓</div>
+          <h4 class="confirm-title"><span class="en-show">You're booked!</span><span class="zh-show">预约成功！</span></h4>
+          <p class="confirm-sub"><span class="en-show">We look forward to seeing you.</span><span class="zh-show">期待您的到来。</span></p>
+          <div class="confirm-details" id="confirm-details"></div>
+
+          <div class="add-cal-heading"><span class="en-show">Add to your calendar</span><span class="zh-show">添加到您的日历</span></div>
+          <a class="add-cal-btn" id="add-google-cal" href="#" target="_blank" rel="noopener"><span class="en-show">Google Calendar</span><span class="zh-show">谷歌日历</span></a>
+          <button type="button" class="add-cal-btn" onclick="downloadIcs()"><span class="en-show">Apple / iPhone / Outlook</span><span class="zh-show">苹果 / iPhone / Outlook 日历</span></button>
+
+          <p class="confirm-note" id="confirm-email-note"></p>
+          <p class="confirm-note"><span class="en-show">Need to change or cancel? Please call</span><span class="zh-show">如需更改或取消预约，请致电</span> <a href="tel:+17703108070" style="color:var(--sage-dark);font-weight:600;">(770) 310-8070</a></p>
+          <button type="button" class="big-next-btn" onclick="finishBooking()"><span class="en-show">Done</span><span class="zh-show">完成</span></button>
+        </div>
       </div>
 
     </div>
@@ -948,6 +979,7 @@ function updateSummary() {
 
 function goToStep(step) {
   currentStep = step;
+  document.getElementById('step-panel-done').classList.remove('active');
   for (let i = 1; i <= 3; i++) {
     document.getElementById(`step-panel-${i}`).classList.toggle('active', i === step);
     const dot = document.getElementById(`step-dot-${i}`);
@@ -955,6 +987,124 @@ function goToStep(step) {
     dot.classList.toggle('done', i < step);
   }
   document.getElementById('booking-form-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ---------- Confirmation screen + "Add to calendar" ----------
+const CLINIC_NAME = 'Harmony Acupuncture & Wellness';
+const CLINIC_ADDRESS = '2760 Peachtree Industrial Blvd, Suite E, Duluth, GA 30097';
+const CLINIC_PHONE = '(770) 310-8070';
+const SERVICE_MINUTES = { initial_consultation: 75, follow_up: 45, special: 60 };
+let confirmedBooking = null;
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// 20261208T140000Z (UTC), the format calendar apps expect.
+function calStamp(d) {
+  return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+}
+
+function showConfirmation({ name, email }) {
+  const start = new Date(selectedSlotISO);
+  const minutes = SERVICE_MINUTES[selectedService] || 60;
+  const end = new Date(start.getTime() + minutes * 60000);
+  confirmedBooking = { start, end, service: { ...selectedServiceLabel }, name };
+
+  const fmt = (locale, opts) => start.toLocaleString(locale, { timeZone: CLINIC_TZ, ...opts });
+  const dateEn = fmt('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const dateZh = fmt('zh-CN', { weekday: 'long', month: 'long', day: 'numeric' });
+  const timeEn = `${fmt('en-US', { hour: 'numeric', minute: '2-digit' })} (${minutes} min)`;
+  const timeZh = `${fmt('zh-CN', { hour: 'numeric', minute: '2-digit' })}（${minutes} 分钟）`;
+  const mapsUrl = 'https://maps.google.com/?q=' + encodeURIComponent(CLINIC_ADDRESS);
+
+  const row = (labelEn, labelZh, valueEn, valueZh) =>
+    `<div class="confirm-row"><span class="confirm-label"><span class="en-show">${labelEn}</span><span class="zh-show">${labelZh}</span></span>` +
+    `<span><span class="en-show">${valueEn}</span><span class="zh-show">${valueZh}</span></span></div>`;
+
+  document.getElementById('confirm-details').innerHTML =
+    row('Visit', '类型', escapeHtml(selectedServiceLabel.en), escapeHtml(selectedServiceLabel.zh)) +
+    row('Date', '日期', escapeHtml(dateEn), escapeHtml(dateZh)) +
+    row('Time', '时间', escapeHtml(timeEn), escapeHtml(timeZh)) +
+    row('Where', '地址',
+      `<a href="${mapsUrl}" target="_blank" rel="noopener">2760 Peachtree Industrial Blvd<br>Suite E, Duluth, GA 30097</a>`,
+      `<a href="${mapsUrl}" target="_blank" rel="noopener">2760 Peachtree Industrial Blvd<br>E室, 达卢斯, GA 30097</a>`);
+
+  const title = `${CLINIC_NAME}: ${selectedServiceLabel.en}`;
+  const details = `Your ${selectedServiceLabel.en.toLowerCase()} at ${CLINIC_NAME}.\nTo change or cancel, call ${CLINIC_PHONE}.`;
+  document.getElementById('add-google-cal').href =
+    'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    '&text=' + encodeURIComponent(title) +
+    '&dates=' + calStamp(start) + '/' + calStamp(end) +
+    '&details=' + encodeURIComponent(details) +
+    '&location=' + encodeURIComponent(CLINIC_ADDRESS);
+
+  document.getElementById('confirm-email-note').innerHTML = email
+    ? `<span class="en-show">A calendar invite is on its way to ${escapeHtml(email)}.</span><span class="zh-show">日历邀请已发送至 ${escapeHtml(email)}。</span>`
+    : '';
+
+  // Hide the form steps and show the confirmation.
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById(`step-panel-${i}`).classList.remove('active');
+    const dot = document.getElementById(`step-dot-${i}`);
+    dot.classList.remove('active');
+    dot.classList.add('done');
+  }
+  const done = document.getElementById('step-panel-done');
+  done.classList.add('active');
+  document.getElementById('booking-form-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  done.focus({ preventScroll: true });
+}
+
+// .ics file: opens the "Add to Calendar" screen on iPhone/Mac and in Outlook.
+function downloadIcs() {
+  if (!confirmedBooking) return;
+  const { start, end, service } = confirmedBooking;
+  const esc = (t) => t.replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => '\\' + c).replace(/\n/g, '\\n');
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Harmony Acupuncture//Booking//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:${calStamp(start)}-${Math.random().toString(36).slice(2)}@hatcm.com`,
+    `DTSTAMP:${calStamp(new Date())}`,
+    `DTSTART:${calStamp(start)}`,
+    `DTEND:${calStamp(end)}`,
+    `SUMMARY:${esc(`${CLINIC_NAME}: ${service.en}`)}`,
+    `LOCATION:${esc(CLINIC_ADDRESS)}`,
+    `DESCRIPTION:${esc(`To change or cancel, call ${CLINIC_PHONE}.`)}`,
+    'BEGIN:VALARM',
+    'TRIGGER:-PT2H',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:Appointment reminder',
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n');
+  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'harmony-acupuncture-appointment.ics';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+// "Done": clear everything so the form is fresh if they open it again.
+function finishBooking() {
+  ['first-name', 'last-name', 'phone', 'email', 'concern'].forEach((id) => { document.getElementById(id).value = ''; });
+  document.getElementById('consent').checked = false;
+  document.getElementById('calendar-optin').checked = false;
+  toggleEmailRequired();
+  selectedSlotISO = null;
+  selectedDateStr = null;
+  confirmedBooking = null;
+  document.getElementById('slots-section').style.display = 'none';
+  document.getElementById('step-panel-done').classList.remove('active');
+  closeBookingForm();
 }
 
 function toggleEmailRequired() {
@@ -1028,8 +1178,8 @@ async function submitBooking() {
       return;
     }
 
-    note.style.color = 'var(--sage-dark)';
-    note.textContent = isZh() ? '预约成功！我们期待您的到来。' : 'Appointment confirmed! We look forward to seeing you.';
+    note.textContent = '';
+    showConfirmation({ name: `${firstName} ${lastName}`, email: calendarOptIn ? email : '' });
     submitBtn.disabled = false;
   } catch (err) {
     note.style.color = 'var(--red)';
