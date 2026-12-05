@@ -119,8 +119,17 @@ h1 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500
 </div>
  
 <script>
-// TODO: replace with your real Render URL once deployed
-const API_BASE = 'https://harmonyacupuncture.onrender.com';
+// The API lives on this same site (Netlify Functions at /api/*).
+const API_BASE = '';
+
+// Times are always shown in the clinic's timezone, whatever the device says.
+const CLINIC_TZ = 'America/New_York';
+function fmtTime(iso) {
+  return new Date(iso).toLocaleTimeString(isZh() ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit', timeZone: CLINIC_TZ });
+}
+async function safeJson(res) {
+  try { return await res.json(); } catch (e) { return {}; }
+}
 let passcode = localStorage.getItem('harmony_admin_passcode') || '';
  
 // Patient-submitted text (like their name, which becomes the calendar
@@ -136,8 +145,7 @@ function escapeHtml(str) {
 let weekOffset = 0; // weeks from the current week (0 = this week, -1 = last week, etc.)
  
 // Guards against the auto-login (fires on page load using a cached
-// passcode) and a manual submit racing each other — especially once Render's
-// free-tier backend is cold and a request can take 20-50+ seconds. Whichever
+// passcode) and a manual submit racing each other on a slow connection. Whichever
 // attempt is LATEST wins; a slow, stale response is ignored instead of
 // silently flipping the screen to "logged in".
 let authAttemptId = 0;
@@ -237,7 +245,11 @@ function getWeekStart(offset) {
   return d;
 }
  
-function fmtDate(d) { return d.toISOString().split('T')[0]; }
+// YYYY-MM-DD from the device's local calendar day (not UTC, which can be a
+// day ahead in the evening).
+function fmtDate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
  
 async function renderWeek() {
   const container = document.getElementById('days-container');
@@ -271,17 +283,14 @@ async function loadDay(dateStr) {
  
   try {
     const res = await fetch(`${API_BASE}/api/admin/day?date=${dateStr}`, { headers: { 'X-Admin-Passcode': passcode } });
-    const data = await res.json();
+    const data = await safeJson(res);
+    if (!res.ok) throw new Error(data.error || 'Failed to load');
  
     if (!data.openWindows || data.openWindows.length === 0) {
       hoursEl.textContent = isZh() ? '未开放' : 'Not open yet';
     } else {
       hoursEl.textContent = data.openWindows
-        .map((w) => {
-          const s = new Date(w.start).toLocaleTimeString(isZh() ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit' });
-          const e = new Date(w.end).toLocaleTimeString(isZh() ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit' });
-          return `${s} – ${e}`;
-        })
+        .map((w) => `${fmtTime(w.start)} – ${fmtTime(w.end)}`)
         .join(', ');
     }
  
@@ -290,8 +299,7 @@ async function loadDay(dateStr) {
       html += `<p class="no-events">${isZh() ? '当天没有安排。' : 'Nothing scheduled.'}</p>`;
     } else {
       data.events.forEach((ev) => {
-        const start = new Date(ev.start).toLocaleTimeString(isZh() ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit' });
-        const end = new Date(ev.end).toLocaleTimeString(isZh() ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit' });
+        const timeText = ev.allDay ? (isZh() ? '全天' : 'All day') : `${fmtTime(ev.start)} – ${fmtTime(ev.end)}`;
         const tag = ev.isPatientBooking
           ? `<span class="event-tag">${isZh() ? '患者预约' : 'Patient'}</span>`
           : ev.isOpenOverride
@@ -306,7 +314,7 @@ async function loadDay(dateStr) {
           actionBtns = `<button class="delete-btn" onclick="deleteBlock('${ev.id}','${dateStr}')" aria-label="Delete">✕</button>`;
         }
         html += `<div class="event-row">
-          <div><span class="event-time">${start} – ${end}</span><span class="event-label">${escapeHtml(ev.summary)}</span>${tag}</div>
+          <div><span class="event-time">${timeText}</span><span class="event-label">${escapeHtml(ev.summary)}</span>${tag}</div>
           <div style="display:flex;gap:6px;">${actionBtns}</div>
         </div>`;
         if (ev.isPatientBooking) {
@@ -389,7 +397,7 @@ async function saveOpenTime(dateStr) {
       headers: { 'Content-Type': 'application/json', 'X-Admin-Passcode': passcode },
       body: JSON.stringify({ date: dateStr, start_time, end_time, label }),
     });
-    const data = await res.json();
+    const data = await safeJson(res);
     if (!res.ok) {
       errorEl.textContent = data.error || (isZh() ? '保存失败。' : 'Failed to save.');
       return;
@@ -413,7 +421,7 @@ async function saveBlock(dateStr) {
       headers: { 'Content-Type': 'application/json', 'X-Admin-Passcode': passcode },
       body: JSON.stringify({ date: dateStr, start_time, end_time, label }),
     });
-    const data = await res.json();
+    const data = await safeJson(res);
     if (!res.ok) {
       errorEl.textContent = data.error || (isZh() ? '保存失败。' : 'Failed to save.');
       return;
@@ -431,7 +439,7 @@ async function deleteBlock(eventId, dateStr) {
       headers: { 'X-Admin-Passcode': passcode },
     });
     if (!res.ok) {
-      const data = await res.json();
+      const data = await safeJson(res);
       alert(data.error || (isZh() ? '删除失败。' : 'Failed to delete.'));
       return;
     }
@@ -458,7 +466,7 @@ async function saveReschedule(eventId, originalDate) {
       headers: { 'Content-Type': 'application/json', 'X-Admin-Passcode': passcode },
       body: JSON.stringify({ original_date: originalDate, new_date, start_time, end_time }),
     });
-    const data = await res.json();
+    const data = await safeJson(res);
     if (!res.ok) {
       errorEl.textContent = data.error || (isZh() ? '改期失败。' : 'Failed to reschedule.');
       return;
@@ -480,7 +488,7 @@ async function cancelAppointment(eventId, dateStr) {
       headers: { 'X-Admin-Passcode': passcode },
     });
     if (!res.ok) {
-      const data = await res.json();
+      const data = await safeJson(res);
       alert(data.error || (isZh() ? '取消失败。' : 'Failed to cancel.'));
       return;
     }

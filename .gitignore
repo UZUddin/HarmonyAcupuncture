@@ -1,1 +1,10 @@
 .DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+.netlify/
+*.log
+*.json.key
+service-account*.json
+harmony-acupuncture-booking-*.json
