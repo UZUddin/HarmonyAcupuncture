@@ -1,8 +1,9 @@
 # Your Booking Website: A Simple Guide
 
-Dr. Duan, this guide has two parts:
+Dr. Duan, this guide has three parts:
 - **Part 1** is a one-time setup (about 10 minutes) that puts the website in your name.
 - **Part 2** is how to use it day to day.
+- **Part 3** is what's on your website, what to double-check, and how to update your Google and Yelp listings.
 
 Patients can only book times you've opened. Every booking goes straight onto
 your Google Calendar.
@@ -111,3 +112,61 @@ For example, if you're open 9 to 12, the last initial consultation offered is 10
 ## Turning online booking off
 Google Calendar → Settings → your calendar → Share with specific people,
 and remove the booking address. The website stops taking bookings right away.
+
+---
+
+# Part 3: Your website and your online listings
+
+## What's on your website
+- **Name:** Harmony Acupuncture & TCM (the same name as on Google, Yelp and LinkedIn)
+- **Practitioner:** Dr. Azure Duan, with your photo in the About section
+- **Address:** 2760 Peachtree Industrial Blvd, Suite E, Duluth, GA 30097,
+  in the Village at Rogers Bridge, with a "Get directions" button
+- **Phone:** (770) 310-8070
+- **Services:** acupuncture, herbal medicine, tui na, cupping, gua sha
+  (scraping), and tai ji quan classes (the website says to call about class times)
+- **Photos:** the outside of the clinic, the waiting room and the treatment room
+- **Reviews:** three patient reviews, plus a link to all your reviews on Yelp
+- **Languages:** everything is in English and Chinese (the 中文 button at the top)
+
+## Please check these are correct
+Because this is a licensed practice, everything on the website should be accurate.
+Please read these and tell Umamah if anything needs to change:
+
+- [ ] "15+ years of practice" (you've owned the clinic since 2010)
+- [ ] "2000+ patients treated"
+- [ ] Your credentials list:
+  - Licensed Acupuncturist (L.Ac.), State of Georgia
+  - NCCAOM Board Certified, Acupuncture & Oriental Medicine
+  - Certified Herbalist, Chinese Herbal Medicine
+  - Advanced training in cupping, moxibustion & gua sha
+  - Member, American Society of Acupuncturists
+- [ ] The email address **info@hatcm.com**: is this an inbox you check?
+- [ ] The Chinese text reads naturally to you
+- [ ] Tai ji quan classes: should the website list days and times?
+
+## Update your online listings (after the website is live)
+These are free and help new patients find you. Each one takes a few minutes.
+
+1. **Google (most important).** Your Google listing has 5.0 stars, but no
+   website attached. Go to **business.google.com**, sign in, and add
+   **hatcm.com** as your website. Also check your hours there; Google
+   currently shows "Opens 10 AM Monday."
+2. **Yelp.** Sign in at **biz.yelp.com** and add **hatcm.com** as your website.
+3. **LinkedIn.** Your profile still shows an older address (3784 Satellite
+   Blvd, Suite 101). Update it to 2760 Peachtree Industrial Blvd, Suite E.
+4. **Other listing sites.** MapQuest shows an old address
+   (1838 Old Norcross Rd, Suite 300) next to the correct one. If you have time,
+   use "Suggest an edit" there. Listings that agree with each other help you
+   show up in search.
+5. **NPI registry.** Your provider record lists the business name as
+   "HARMONY ACUPUNCTURE & TOM." If that's a typo, you can correct it at
+   **nppes.cms.hhs.gov**.
+
+## Changing something on the website later
+Your hours, availability and appointments are all managed through Google
+Calendar and the Staff page (Part 2), so you never need to touch the website itself.
+
+For anything else (new photos, new services, different wording), a web
+developer can make the change using your GitHub and Netlify accounts. Keep
+those logins somewhere safe.
