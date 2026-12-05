@@ -357,6 +357,30 @@ html.js .reveal.in { opacity: 1; transform: none; }
   html.js .reveal { opacity: 1; transform: none; transition: none; }
 }
 
+/* EDITORIAL PASS: square buttons with spaced small capitals, quieter
+   uppercase menu, more breathing room between sections. The large buttons
+   inside the booking form are intentionally left big and plain for older
+   patients. Remove this block to undo. */
+.btn-primary, .btn-outline, .nav-cta, .booking-option-cta, .booking-option-cta.outline {
+  border-radius: 0; text-transform: uppercase; letter-spacing: 0.14em;
+  font-size: 13px; font-weight: 500;
+}
+.btn-primary, .btn-outline { padding: 16px 30px; }
+.btn-primary::after { content: ' \2192'; letter-spacing: 0; margin-left: 6px; }
+.btn-outline svg { display: none; }
+.btn-outline::after { content: ' \2192'; letter-spacing: 0; }
+.nav-cta { padding: 11px 20px; font-size: 12px; }
+.booking-option-cta { padding: 13px 24px; font-size: 12px; }
+body.zh .btn-primary, body.zh .btn-outline, body.zh .nav-cta, body.zh .booking-option-cta { letter-spacing: 0.08em; font-size: 14px; }
+.nav-links a { text-transform: uppercase; letter-spacing: 0.16em; font-size: 12px; }
+body.zh .nav-links a { letter-spacing: 0.08em; font-size: 14px; }
+.lang-toggle, .lang-btn.active { border-radius: 0; }
+.section-eyebrow { letter-spacing: 0.2em; }
+@media (min-width: 901px) {
+  section { padding: 7rem 3rem; }
+  .section-title { margin-bottom: 1.75rem; }
+}
+
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
