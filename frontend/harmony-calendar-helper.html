@@ -75,6 +75,11 @@ h1 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500
 .open-del { background: none; border: none; color: #c08a5a; font-size: 13px; cursor: pointer; padding: 2px 6px; font-style: normal; }
 .open-del:hover { color: var(--red); }
 
+/* Tappable patient appointment rows */
+.event-main.tappable { cursor: pointer; border-radius: 6px; padding: 2px 4px; margin: -2px -4px; }
+.event-main.tappable:hover { background: var(--sage-light); }
+.details-hint { font-size: 12px; color: var(--sage-dark); margin-left: 8px; white-space: nowrap; }
+
 /* Patient details shown when "Reschedule" is tapped */
 .patient-card { background: var(--sage-light); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
 .patient-card .pc-name { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
@@ -346,8 +351,15 @@ function renderEventRow(ev, dateStr) {
   } else {
     actionBtns = `<button class="delete-btn" onclick="deleteBlock('${ev.id}','${dateStr}')" aria-label="Delete">✕</button>`;
   }
+  // Tapping a patient appointment anywhere opens its details (same panel
+  // as Reschedule), so she can see who it is and call them.
+  const main = ev.isPatientBooking
+    ? `<div class="event-main tappable" role="button" tabindex="0" aria-expanded="false" aria-controls="reschedule-${ev.id}"
+         onclick="toggleRescheduleForm('${ev.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRescheduleForm('${ev.id}')}">`
+    : `<div class="event-main">`;
+  const hint = ev.isPatientBooking ? `<span class="details-hint" id="hint-${ev.id}">${isZh() ? '详情 ▾' : 'Details ▾'}</span>` : '';
   let html = `<div class="event-row">
-    <div><span class="event-time">${timeText}</span><span class="event-label">${escapeHtml(ev.summary)}</span>${tag}</div>
+    ${main}<span class="event-time">${timeText}</span><span class="event-label">${escapeHtml(ev.summary)}</span>${tag}${hint}</div>
     <div style="display:flex;gap:6px;">${actionBtns}</div>
   </div>`;
   if (ev.isPatientBooking) {
@@ -536,7 +548,10 @@ async function deleteBlock(eventId, dateStr) {
 }
  
 function toggleRescheduleForm(eventId) {
-  document.getElementById(`reschedule-${eventId}`).classList.toggle('open');
+  const open = document.getElementById(`reschedule-${eventId}`).classList.toggle('open');
+  const hint = document.getElementById(`hint-${eventId}`);
+  if (hint) hint.textContent = open ? (isZh() ? '收起 ▴' : 'Hide ▴') : (isZh() ? '详情 ▾' : 'Details ▾');
+  document.querySelector(`[aria-controls="reschedule-${eventId}"]`)?.setAttribute('aria-expanded', String(open));
 }
  
 async function saveReschedule(eventId, originalDate) {
