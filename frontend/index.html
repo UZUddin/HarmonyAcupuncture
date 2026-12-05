@@ -827,8 +827,24 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
 </footer>
 
 <script>
-// TODO: replace with your real Render URL once deployed (see DEPLOYMENT.md)
-const API_BASE = 'https://harmonyacupuncture.onrender.com';
+// The booking API lives on this same site (Netlify Functions at /api/*).
+const API_BASE = '';
+
+// All dates and times are shown in the clinic's timezone, whatever the
+// visitor's device is set to, so a slot labeled 10:00 AM always means
+// 10:00 AM in Duluth.
+const CLINIC_TZ = 'America/New_York';
+
+// YYYY-MM-DD for the clinic's calendar day of a given instant.
+function clinicDateStr(d) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: CLINIC_TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+}
+
+// Reads a JSON error/success body without crashing if the server sent
+// something else (for example a plain-text "Too many requests").
+async function safeJson(res) {
+  try { return await res.json(); } catch (e) { return {}; }
+}
 
 let selectedService = 'initial_consultation';
 let selectedServiceLabel = { en: 'Initial Consultation', zh: '初次问诊' };
@@ -847,18 +863,20 @@ function isZh() { return document.body.classList.contains('zh'); }
 function buildDateCards() {
   const grid = document.getElementById('date-grid');
   grid.innerHTML = '';
-  const today = new Date();
+  // Noon UTC on the clinic's "today", then step a day at a time. Using noon
+  // keeps every step on the right calendar day regardless of timezone.
+  const todayStr = clinicDateStr(new Date());
+  const [ty, tm, td] = todayStr.split('-').map(Number);
   let shown = 0;
   let offset = 0;
 
   while (shown < 9 && offset < 30) {
-    const d = new Date(today);
-    d.setDate(today.getDate() + offset);
+    const d = new Date(Date.UTC(ty, tm - 1, td + offset, 12));
     offset++;
 
     const dateStr = d.toISOString().split('T')[0];
-    const dayLabel = d.toLocaleDateString(isZh() ? 'zh-CN' : 'en-US', { weekday: 'short' });
-    const numLabel = d.toLocaleDateString(isZh() ? 'zh-CN' : 'en-US', { month: 'short', day: 'numeric' });
+    const dayLabel = d.toLocaleDateString(isZh() ? 'zh-CN' : 'en-US', { weekday: 'short', timeZone: 'UTC' });
+    const numLabel = d.toLocaleDateString(isZh() ? 'zh-CN' : 'en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -886,7 +904,7 @@ async function loadSlots(date) {
   grid.innerHTML = `<p style="font-size:15px;color:var(--text-muted);">${isZh() ? '正在加载可用时段…' : 'Loading available times…'}</p>`;
 
   try {
-    const res = await fetch(`${API_BASE}/api/bookings/slots?date=${date}`);
+    const res = await fetch(`${API_BASE}/api/bookings/slots?date=${encodeURIComponent(date)}&service=${encodeURIComponent(selectedService)}`);
     if (!res.ok) throw new Error('Failed to load slots');
     const data = await res.json();
 
@@ -898,7 +916,7 @@ async function loadSlots(date) {
     grid.innerHTML = '';
     data.openSlots.forEach((iso) => {
       const time = new Date(iso);
-      const label = time.toLocaleTimeString(isZh() ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit' });
+      const label = time.toLocaleTimeString(isZh() ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit', timeZone: CLINIC_TZ });
       const btn = document.createElement('button');
       btn.className = 'slot-btn';
       btn.type = 'button';
@@ -921,7 +939,7 @@ async function loadSlots(date) {
 function updateSummary() {
   const el = document.getElementById('booking-summary');
   if (!selectedSlotISO) { el.textContent = ''; return; }
-  const time = new Date(selectedSlotISO).toLocaleTimeString(isZh() ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit' });
+  const time = new Date(selectedSlotISO).toLocaleTimeString(isZh() ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit', timeZone: CLINIC_TZ });
   const serviceName = isZh() ? selectedServiceLabel.zh : selectedServiceLabel.en;
   el.textContent = isZh()
     ? `${serviceName} · ${selectedDateLabel} · ${time}`
@@ -1000,9 +1018,10 @@ async function submitBooking() {
       }),
     });
 
-    const data = await res.json();
+    const data = await safeJson(res);
 
     if (!res.ok) {
+      if (res.status === 409 && selectedDateStr) loadSlots(selectedDateStr); // refresh so the taken time disappears
       note.style.color = 'var(--red)';
       note.textContent = data.error || (isZh() ? '预约失败，请重试。' : 'Booking failed — please try again.');
       submitBtn.disabled = false;
@@ -1061,6 +1080,8 @@ function selectAptType(el) {
     en: el.querySelector('.apt-type-name .en-show').textContent,
     zh: el.querySelector('.apt-type-name .zh-show').textContent,
   };
+  // Appointment types have different lengths, so the open times differ too.
+  if (selectedDateStr) loadSlots(selectedDateStr);
 }
 </script>
 </body>

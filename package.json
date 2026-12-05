@@ -1,0 +1,18 @@
+{
+  "name": "harmony-acupuncture",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Harmony Acupuncture & Wellness: static site plus booking API (Netlify Functions) backed by Google Calendar",
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@googleapis/calendar": "^20.2.0",
+    "zod": "^3.25.76"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
