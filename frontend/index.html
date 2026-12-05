@@ -11,7 +11,7 @@
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Jost:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -42,10 +42,10 @@
   html { scroll-behavior: auto; }
 }
 html { scroll-behavior: smooth; }
-body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text-primary); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--text-primary); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 
 /* LANG */
-body.zh { font-family: 'Noto Serif SC', 'Inter', serif; }
+body.zh { font-family: 'Noto Serif SC', 'Jost', serif; }
 body.zh .zh-show { display: inline; } body.zh .en-show { display: none; }
 body:not(.zh) .zh-show { display: none; } body:not(.zh) .en-show { display: inline; }
 body.zh .zh-block { display: block; } body.zh .en-block { display: none; }
@@ -65,7 +65,7 @@ nav {
   background: rgba(250,246,239,0.96); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
-.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: 0.02em; display: flex; align-items: center; gap: 10px; }
+.nav-logo { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: 0.02em; display: flex; align-items: center; gap: 10px; }
 .nav-logo-seal { width: 28px; height: 28px; flex-shrink: 0; }
 .nav-logo span { color: var(--sage); }
 .nav-links { display: flex; gap: 2rem; list-style: none; }
@@ -73,7 +73,7 @@ nav {
 .nav-links a:hover { color: var(--ink); }
 .nav-right { display: flex; align-items: center; gap: 12px; }
 .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; background: var(--cream-mid); }
-.lang-btn { padding: 5px 12px; font-size: 12px; border: none; background: none; cursor: pointer; color: var(--text-muted); font-family: 'Inter', sans-serif; transition: all .25s var(--ease); }
+.lang-btn { padding: 5px 12px; font-size: 12px; border: none; background: none; cursor: pointer; color: var(--text-muted); font-family: 'Jost', sans-serif; transition: all .25s var(--ease); }
 .lang-btn.active { background: var(--sage); color: #fff; font-weight: 500; }
 .nav-cta { background: var(--sage); color: #fff; padding: 9px 20px; border-radius: 40px; font-size: 13px; font-weight: 500; text-decoration: none; letter-spacing: 0.02em; transition: background .3s var(--ease); white-space: nowrap; }
 .nav-cta:hover { background: var(--sage-dark); }
@@ -95,13 +95,13 @@ nav {
 .hero-content { position: relative; z-index: 3; max-width: 600px; padding-top: 68px; }
 .hero-eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.6rem; display: flex; align-items: center; gap: 12px; }
 .hero-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
-.hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 6vw, 76px); font-weight: 300; line-height: 1.08; color: var(--ink); margin-bottom: 1.5rem; letter-spacing: -0.01em; }
+.hero h1 { font-family: 'Fraunces', serif; font-size: clamp(42px, 6vw, 76px); font-weight: 300; line-height: 1.08; color: var(--ink); margin-bottom: 1.5rem; letter-spacing: -0.01em; }
 .hero h1 em { font-style: italic; color: var(--sage); }
 .hero-sub { font-size: 15px; font-weight: 300; color: var(--text-secondary); line-height: 1.8; max-width: 440px; margin-bottom: 2.5rem; }
 .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-.btn-primary { background: var(--sage); color: #fff; padding: 13px 28px; border-radius: 40px; font-size: 14px; font-weight: 500; text-decoration: none; letter-spacing: 0.02em; transition: background .3s var(--ease); display: inline-block; border: none; cursor: pointer; font-family: 'Inter', sans-serif; }
+.btn-primary { background: var(--sage); color: #fff; padding: 13px 28px; border-radius: 40px; font-size: 14px; font-weight: 500; text-decoration: none; letter-spacing: 0.02em; transition: background .3s var(--ease); display: inline-block; border: none; cursor: pointer; font-family: 'Jost', sans-serif; }
 .btn-primary:hover { background: var(--sage-dark); }
-.btn-outline { color: var(--sage-dark); font-size: 14px; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--sage-mid); padding: 12px 22px; border-radius: 40px; cursor: pointer; font-family: 'Inter', sans-serif; transition: all .3s var(--ease); background: none; }
+.btn-outline { color: var(--sage-dark); font-size: 14px; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--sage-mid); padding: 12px 22px; border-radius: 40px; cursor: pointer; font-family: 'Jost', sans-serif; transition: all .3s var(--ease); background: none; }
 .btn-outline:hover { border-color: var(--sage); color: var(--sage); }
 
 /* BRUSH DIVIDER */
@@ -112,15 +112,15 @@ nav {
 .intro-strip { background: #fff; padding: 2.5rem 3rem; display: flex; gap: 3rem; align-items: center; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
 .intro-strip::after { content: '和'; position: absolute; right: 2rem; font-family: 'Noto Serif SC', serif; font-size: 120px; color: rgba(61,96,53,0.04); pointer-events: none; line-height: 1; top: 50%; transform: translateY(-50%); }
 .intro-stat { text-align: center; flex: 1; }
-.intro-stat .number { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: var(--sage-dark); line-height: 1; }
+.intro-stat .number { font-family: 'Fraunces', serif; font-size: 38px; font-weight: 300; color: var(--sage-dark); line-height: 1; }
 .intro-stat .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
 .intro-divider { width: 1px; height: 48px; background: var(--stone); }
-.intro-quote { flex: 3; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; color: var(--ink-soft); line-height: 1.6; padding-left: 2rem; border-left: 2px solid var(--sage-mid); }
+.intro-quote { flex: 3; font-family: 'Fraunces', serif; font-size: 20px; font-style: italic; color: var(--ink-soft); line-height: 1.6; padding-left: 2rem; border-left: 2px solid var(--sage-mid); }
 
 /* SECTIONS */
 section { padding: 5.5rem 3rem; position: relative; }
 .section-eyebrow { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
-.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 3.5vw, 46px); font-weight: 400; line-height: 1.15; color: var(--ink); margin-bottom: 1.5rem; }
+.section-title { font-family: 'Fraunces', serif; font-size: clamp(30px, 3.5vw, 46px); font-weight: 400; line-height: 1.15; color: var(--ink); margin-bottom: 1.5rem; }
 .section-body { font-size: 15px; font-weight: 300; color: var(--text-secondary); line-height: 1.8; max-width: 540px; }
 
 /* SERVICES */
@@ -138,7 +138,7 @@ section { padding: 5.5rem 3rem; position: relative; }
 .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--sage-mid); }
 .service-brush { position: absolute; bottom: -8px; right: -8px; opacity: 0.06; pointer-events: none; }
 .service-icon-wrap { margin-bottom: 1.25rem; }
-.service-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; margin-bottom: 0.5rem; color: var(--ink); }
+.service-name { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; margin-bottom: 0.5rem; color: var(--ink); }
 .service-zh { font-family: 'Noto Serif SC', serif; font-size: 13px; color: var(--text-muted); margin-bottom: 0.75rem; letter-spacing: 0.08em; }
 .service-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.75; }
 
@@ -170,7 +170,7 @@ section { padding: 5.5rem 3rem; position: relative; }
 .process-step::after { content: ''; position: absolute; right: 0; top: 25%; height: 50%; width: 1px; background: var(--stone); }
 .process-step:last-child::after { display: none; }
 .step-kanji { font-family: 'Noto Serif SC', serif; font-size: 36px; color: var(--sage-mid); height: 44px; display: flex; align-items: center; margin-bottom: 0.75rem; line-height: 1; }
-.process-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; color: var(--ink); margin-bottom: 0.75rem; }
+.process-title { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 500; color: var(--ink); margin-bottom: 0.75rem; }
 .step-body { font-size: 13px; color: var(--text-secondary); line-height: 1.75; }
 .process-brush-underline { margin-top: 2.5rem; }
 
@@ -185,21 +185,21 @@ section { padding: 5.5rem 3rem; position: relative; }
 .booking-option-card:hover { box-shadow: 0 4px 24px rgba(61,96,53,0.1); }
 .booking-option-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--sage-light); display: flex; align-items: center; justify-content: center; color: var(--sage); }
 .booking-option-icon svg { width: 24px; height: 24px; }
-.booking-option-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; color: var(--ink); }
+.booking-option-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; color: var(--ink); }
 .booking-option-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
-.booking-option-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--sage); color: #fff; padding: 11px 24px; border-radius: 40px; font-size: 13px; font-weight: 500; text-decoration: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif; transition: background .3s var(--ease); }
+.booking-option-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--sage); color: #fff; padding: 11px 24px; border-radius: 40px; font-size: 13px; font-weight: 500; text-decoration: none; border: none; cursor: pointer; font-family: 'Jost', sans-serif; transition: background .3s var(--ease); }
 .booking-option-cta:hover { background: var(--sage-dark); }
 .booking-option-cta.outline { background: none; color: var(--sage-dark); border: 1.5px solid var(--sage-mid); }
 .booking-option-cta.outline:hover { background: var(--sage-light); }
 .booking-form-wrap { background: #fff; border: 1px solid var(--border); border-radius: 2px; overflow: hidden; display: none; }
 .booking-form-wrap.open { display: block; }
 .booking-form-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-.booking-form-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; }
+.booking-form-header h3 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400; }
 .close-form { background: none; border: 1px solid var(--border); border-radius: 4px; width: 40px; height: 40px; cursor: pointer; color: var(--text-muted); font-size: 18px; display: flex; align-items: center; justify-content: center; }
 
 /* STEP INDICATOR — big, simple, always shows progress */
 .step-indicator { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 1.5rem 1rem 0; }
-.step-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--cream-dark); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-family: 'Inter', sans-serif; transition: all .3s var(--ease); }
+.step-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--cream-dark); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-family: 'Jost', sans-serif; transition: all .3s var(--ease); }
 .step-dot.active { background: var(--sage); color: #fff; }
 .step-dot.done { background: var(--sage-mid); color: #fff; }
 .step-line { width: 28px; height: 2px; background: var(--cream-dark); }
@@ -207,26 +207,26 @@ section { padding: 5.5rem 3rem; position: relative; }
 .booking-body-inner { padding: 1.75rem; max-width: 480px; margin: 0 auto; }
 .step-panel { display: none; }
 .step-panel.active { display: block; }
-.step-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; color: var(--ink); margin-bottom: 1.25rem; text-align: center; }
+.step-title { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 500; color: var(--ink); margin-bottom: 1.25rem; text-align: center; }
 
 /* Bigger buttons for easier tapping — sized for less tech-savvy and
    older visitors, not just mobile breakpoints */
-.big-next-btn, .big-back-btn { width: 100%; padding: 16px; font-size: 17px; font-weight: 600; border-radius: 6px; cursor: pointer; font-family: 'Inter', sans-serif; margin-top: 1rem; }
+.big-next-btn, .big-back-btn { width: 100%; padding: 16px; font-size: 17px; font-weight: 600; border-radius: 6px; cursor: pointer; font-family: 'Jost', sans-serif; margin-top: 1rem; }
 .big-next-btn { background: var(--sage); color: #fff; border: none; }
 .big-next-btn:hover { background: var(--sage-dark); }
 .big-back-btn { background: none; border: none; color: var(--text-muted); font-size: 15px; margin-top: 1.25rem; padding: 10px; }
 .big-back-btn:hover { color: var(--ink); }
 
 .date-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.date-btn { padding: 16px 8px; border: 2px solid var(--border); border-radius: 8px; background: var(--cream); cursor: pointer; text-align: center; font-family: 'Inter', sans-serif; transition: all .25s var(--ease); }
+.date-btn { padding: 16px 8px; border: 2px solid var(--border); border-radius: 8px; background: var(--cream); cursor: pointer; text-align: center; font-family: 'Jost', sans-serif; transition: all .25s var(--ease); }
 .date-btn:hover { border-color: var(--sage-mid); }
 .date-btn[aria-pressed="true"] { border-color: var(--sage); background: var(--sage-light); }
 .date-btn .date-day { font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 4px; }
-.date-btn .date-num { font-size: 22px; font-weight: 600; color: var(--ink); display: block; font-family: 'Cormorant Garamond', serif; }
+.date-btn .date-num { font-size: 22px; font-weight: 600; color: var(--ink); display: block; font-family: 'Fraunces', serif; }
 
 /* Confirmation screen after booking */
 .confirm-check { width: 64px; height: 64px; border-radius: 50%; background: var(--sage); color: #fff; font-size: 34px; line-height: 64px; text-align: center; margin: 0 auto 1rem; }
-.confirm-title { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 500; color: var(--ink); text-align: center; margin-bottom: 0.5rem; }
+.confirm-title { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 500; color: var(--ink); text-align: center; margin-bottom: 0.5rem; }
 .confirm-sub { text-align: center; font-size: 16px; color: var(--text-secondary); margin-bottom: 1.5rem; }
 .confirm-details { background: var(--sage-light); border-radius: 8px; padding: 18px 20px; margin-bottom: 1.5rem; }
 .confirm-row { display: flex; gap: 12px; padding: 8px 0; font-size: 17px; color: var(--ink); }
@@ -234,14 +234,14 @@ section { padding: 5.5rem 3rem; position: relative; }
 .confirm-row .confirm-label { min-width: 72px; font-size: 14px; color: var(--text-muted); padding-top: 2px; }
 .confirm-row a { color: var(--sage-dark); }
 .add-cal-heading { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 10px; text-align: center; }
-.add-cal-btn { display: block; width: 100%; padding: 15px; font-size: 16px; font-weight: 600; border-radius: 8px; border: 2px solid var(--sage); background: #fff; color: var(--sage-dark); text-align: center; text-decoration: none; cursor: pointer; font-family: 'Inter', sans-serif; margin-bottom: 10px; }
+.add-cal-btn { display: block; width: 100%; padding: 15px; font-size: 16px; font-weight: 600; border-radius: 8px; border: 2px solid var(--sage); background: #fff; color: var(--sage-dark); text-align: center; text-decoration: none; cursor: pointer; font-family: 'Jost', sans-serif; margin-bottom: 10px; }
 .add-cal-btn:hover { background: var(--sage-light); }
 .confirm-note { font-size: 14px; color: var(--text-muted); text-align: center; margin-top: 1rem; }
 .confirm-note a { white-space: nowrap; }
 
 .booking-summary { background: var(--sage-light); border-radius: 6px; padding: 14px 16px; margin-bottom: 1.5rem; font-size: 15px; color: var(--ink-soft); text-align: center; }
 
-.apt-type-btn { display: flex; align-items: center; gap: 14px; padding: 18px 16px; border: 2px solid var(--border); border-radius: 8px; cursor: pointer; width: 100%; background: var(--cream); text-align: left; font-family: 'Inter', sans-serif; transition: all .25s var(--ease); margin-bottom: 10px; }
+.apt-type-btn { display: flex; align-items: center; gap: 14px; padding: 18px 16px; border: 2px solid var(--border); border-radius: 8px; cursor: pointer; width: 100%; background: var(--cream); text-align: left; font-family: 'Jost', sans-serif; transition: all .25s var(--ease); margin-bottom: 10px; }
 .apt-type-btn:hover { border-color: var(--sage-mid); background: var(--sage-light); }
 .apt-type-btn[aria-pressed="true"] { border-color: var(--sage); background: var(--sage-light); }
 .apt-type-btn[aria-pressed="true"] .apt-type-dot { background: var(--sage); border-color: var(--sage); }
@@ -250,24 +250,24 @@ section { padding: 5.5rem 3rem; position: relative; }
 
 .slots-heading { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
 .slots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.slot-btn { padding: 16px 10px; border-radius: 8px; border: 2px solid var(--border); background: transparent; font-size: 16px; font-weight: 500; color: var(--ink); cursor: pointer; transition: all .25s var(--ease); font-family: 'Inter', sans-serif; }
+.slot-btn { padding: 16px 10px; border-radius: 8px; border: 2px solid var(--border); background: transparent; font-size: 16px; font-weight: 500; color: var(--ink); cursor: pointer; transition: all .25s var(--ease); font-family: 'Jost', sans-serif; }
 .slot-btn:hover:not(:disabled) { border-color: var(--sage); color: var(--sage-dark); }
 .slot-btn:disabled { color: var(--stone); border-color: var(--cream-dark); cursor: not-allowed; text-decoration: line-through; }
 .slot-btn[aria-pressed="true"] { background: var(--sage); border-color: var(--sage); color: #fff; }
 
 .form-group { margin-bottom: 16px; }
 .form-group label { display: block; font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--ink); }
-.form-group input, .form-group textarea { width: 100%; padding: 13px 14px; font-size: 16px; border: 2px solid var(--border); border-radius: 6px; font-family: 'Inter', sans-serif; }
+.form-group input, .form-group textarea { width: 100%; padding: 13px 14px; font-size: 16px; border: 2px solid var(--border); border-radius: 6px; font-family: 'Jost', sans-serif; }
 .form-group textarea { resize: vertical; min-height: 80px; }
 .form-group input:focus, .form-group textarea:focus { border-color: var(--sage); outline: none; }
 
-.submit-btn { width: 100%; padding: 17px; background: var(--sage); color: #fff; border: none; border-radius: 6px; font-size: 17px; font-family: 'Inter', sans-serif; cursor: pointer; margin-top: 8px; transition: background .3s var(--ease); font-weight: 600; }
+.submit-btn { width: 100%; padding: 17px; background: var(--sage); color: #fff; border: none; border-radius: 6px; font-size: 17px; font-family: 'Jost', sans-serif; cursor: pointer; margin-top: 8px; transition: background .3s var(--ease); font-weight: 600; }
 .submit-btn:hover { background: var(--sage-dark); }
 .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .form-note { text-align: center; margin-top: 12px; font-size: 15px; min-height: 20px; }
 .call-banner { background: var(--ink-soft); color: #fff; border-radius: 2px; padding: 2rem 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; margin-top: 1.5rem; position: relative; overflow: hidden; }
 .call-banner::after { content: '電'; font-family: 'Noto Serif SC', serif; font-size: 100px; color: rgba(255,255,255,0.04); position: absolute; right: 8rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
-.call-banner h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; margin-bottom: 4px; }
+.call-banner h3 { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 400; margin-bottom: 4px; }
 .call-banner p { font-size: 13px; color: rgba(255,255,255,0.6); }
 .call-btn { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); padding: 13px 26px; border-radius: 40px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: opacity .3s var(--ease); }
 .call-btn:hover { opacity: 0.9; }
@@ -299,7 +299,7 @@ section { padding: 5.5rem 3rem; position: relative; }
 .test-card { padding: 1.75rem; border: 1px solid var(--border); border-radius: 2px; background: #fff; position: relative; }
 .test-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--sage-mid), transparent); }
 .test-stars { color: var(--gold-mid); font-size: 12px; margin-bottom: 10px; letter-spacing: 3px; }
-.test-quote { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-style: italic; color: var(--ink-soft); line-height: 1.65; margin-bottom: 1rem; }
+.test-quote { font-family: 'Fraunces', serif; font-size: 17px; font-style: italic; color: var(--ink-soft); line-height: 1.65; margin-bottom: 1rem; }
 .test-quote::before { content: '\201C'; color: var(--gold-mid); font-size: 28px; line-height: 0; vertical-align: -8px; margin-right: 2px; }
 .test-author { font-size: 12px; color: var(--text-muted); }
 
@@ -308,7 +308,7 @@ footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 4rem 3re
 footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size: 400px; color: rgba(255,255,255,0.025); position: absolute; right: -2rem; bottom: -4rem; pointer-events: none; line-height: 1; }
 .footer-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
 .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
-.footer-brand .logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: #fff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 10px; }
+.footer-brand .logo { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400; color: #fff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 10px; }
 .footer-brand p { font-size: 13px; line-height: 1.75; max-width: 250px; }
 .footer-col h2 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 1rem; font-weight: 500; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
@@ -376,15 +376,26 @@ body.zh .btn-primary, body.zh .btn-outline, body.zh .nav-cta, body.zh .booking-o
 body.zh .nav-links a { letter-spacing: 0.08em; font-size: 14px; }
 .lang-toggle, .lang-btn.active { border-radius: 0; }
 .section-eyebrow { letter-spacing: 0.2em; }
-/* Type, set the way boutique sites set Cormorant: medium weight and
-   slightly tight headings (the light weight looked spindly), and even
-   "lining" numbers so 15+ and 2000+ sit on the line. */
-.hero h1, .hero h1 em, .section-title, .service-name, .process-title, .booking-option-title, .confirm-title, .footer-brand .logo {
-  font-weight: 500; letter-spacing: -0.02em;
+/* TYPE: Fraunces (light, soft serif) for headings, Newsreader (book serif)
+   for paragraphs, Jost only for small labels, menu and buttons, and a brush
+   calligraphy font (Ma Shan Zheng) for the large decorative Chinese
+   characters. Chinese text itself stays in Noto Serif SC for legibility. */
+.hero h1, .section-title { font-weight: 300; letter-spacing: -0.02em; }
+.hero h1 em { font-weight: 300; }
+.service-name, .process-title, .booking-option-title, .confirm-title, .footer-brand .logo, .nav-logo { font-weight: 400; letter-spacing: -0.01em; }
+.intro-stat .number { font-weight: 300; }
+.test-quote, .intro-quote { font-weight: 300; }
+.hero-sub, .section-body, .service-desc, .step-body, .booking-option-desc, .cred-item, .visit-note, .about-photo-sub {
+  font-family: 'Newsreader', 'Noto Serif SC', serif; font-weight: 300; line-height: 1.7;
 }
-.hero h1 { letter-spacing: -0.025em; }
-.intro-stat .number { font-weight: 500; }
-.test-quote, .intro-quote { font-weight: 500; }
+.hero-sub { font-size: 18px; }
+.section-body { font-size: 17px; }
+.service-desc, .step-body, .booking-option-desc { font-size: 15.5px; }
+.cred-item { font-size: 16px; }
+body.zh .hero-sub, body.zh .section-body, body.zh .service-desc, body.zh .step-body, body.zh .booking-option-desc, body.zh .cred-item { font-family: 'Noto Serif SC', serif; font-weight: 400; }
+.hero-calligraphy text, .step-kanji { font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif; }
+.step-kanji { font-size: 44px; }
+.hero-calligraphy text { font-size: 40px; }
 body { font-variant-numeric: lining-nums; }
 @media (min-width: 901px) {
   section { padding: 7rem 3rem; }
