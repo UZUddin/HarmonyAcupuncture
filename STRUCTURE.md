@@ -34,10 +34,14 @@
 ```
 
 ## How booking works
-- She has **no fixed weekly hours**. Availability comes only from "open
-  window" events she adds in the Schedule Helper (tagged
-  `harmonyType=open_override`, marked Free/transparent so they never block
-  anything themselves).
+- She has **no fixed weekly hours**. Availability comes only from free-time
+  events: ones added in the Schedule Helper (tagged
+  `harmonyType=open_override`, marked Free/transparent), or any timed event
+  titled exactly "Work" / "工作" (`OPEN_TITLES` in `lib/calendar.mjs`), so
+  she can open time from Google Calendar alone. Free-time events never count
+  as busy.
+- Busy = every other timed or all-day event shown as Busy that she hasn't
+  declined (same rules as Google free/busy), computed from `events.list`.
 - A slot is offered when it's on the half hour, the **whole appointment**
   fits inside an open window, it doesn't overlap anything busy on her
   calendar, and it isn't in the past.

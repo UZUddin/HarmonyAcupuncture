@@ -12,6 +12,11 @@ Google Calendar.
    **+ Add free time**, choose a start and end time, and tap **Save**.
 4. Use **Next →** to open times for future weeks.
 
+**Or use Google Calendar directly:** make an event called **Work** for the
+hours you're available (for example, Work 9:00 to 3:00). The website treats
+it as free time. The title has to be exactly "Work" (or 工作); something like
+"Work dinner" is treated as a normal busy event.
+
 You can add more than one free window on the same day (for example, 9 to 12
 and 2 to 5).
 

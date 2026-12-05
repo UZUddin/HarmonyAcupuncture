@@ -1,4 +1,4 @@
-import { getBusyIntervals, ConfigError } from '../../lib/calendar.mjs';
+import { checkCalendarAccess, ConfigError } from '../../lib/calendar.mjs';
 import { json } from '../../lib/http.mjs';
 
 // Visit /api/health to check the setup. It says whether the Google
@@ -6,8 +6,7 @@ import { json } from '../../lib/http.mjs';
 // secret values.
 export default async () => {
   try {
-    const now = new Date();
-    await getBusyIntervals(now, new Date(now.getTime() + 60 * 60 * 1000));
+    await checkCalendarAccess();
     return json(200, { ok: true, calendar: 'connected', passcodeSet: Boolean(process.env.ADMIN_PASSCODE) });
   } catch (err) {
     console.error('[health]', err);
