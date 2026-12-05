@@ -30,6 +30,7 @@
   --text-muted: #6a5e50;
   --border: rgba(80,60,30,0.14);
   --border-mid: rgba(80,60,30,0.22);
+  --ease: cubic-bezier(.22,.61,.36,1);
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -46,7 +47,7 @@ body.zh .zh-block { display: block; } body.zh .en-block { display: none; }
 body:not(.zh) .zh-block { display: none; } body:not(.zh) .en-block { display: block; }
 
 /* SKIP */
-.skip-link { position: absolute; top: -100px; left: 1rem; z-index: 9999; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 4px; font-size: 14px; text-decoration: none; font-weight: 500; transition: top .15s; }
+.skip-link { position: absolute; top: -100px; left: 1rem; z-index: 9999; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 4px; font-size: 14px; text-decoration: none; font-weight: 500; transition: top .25s var(--ease); }
 .skip-link:focus { top: 1rem; }
 :focus-visible { outline: 3px solid var(--gold-mid); outline-offset: 3px; border-radius: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -63,13 +64,13 @@ nav {
 .nav-logo-seal { width: 28px; height: 28px; flex-shrink: 0; }
 .nav-logo span { color: var(--sage); }
 .nav-links { display: flex; gap: 2rem; list-style: none; }
-.nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; letter-spacing: 0.03em; transition: color .2s; }
+.nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; letter-spacing: 0.03em; transition: color .3s var(--ease); }
 .nav-links a:hover { color: var(--ink); }
 .nav-right { display: flex; align-items: center; gap: 12px; }
 .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; background: var(--cream-mid); }
-.lang-btn { padding: 5px 12px; font-size: 12px; border: none; background: none; cursor: pointer; color: var(--text-muted); font-family: 'Inter', sans-serif; transition: all .15s; }
+.lang-btn { padding: 5px 12px; font-size: 12px; border: none; background: none; cursor: pointer; color: var(--text-muted); font-family: 'Inter', sans-serif; transition: all .25s var(--ease); }
 .lang-btn.active { background: var(--sage); color: #fff; font-weight: 500; }
-.nav-cta { background: var(--sage); color: #fff; padding: 9px 20px; border-radius: 40px; font-size: 13px; font-weight: 500; text-decoration: none; letter-spacing: 0.02em; transition: background .2s; white-space: nowrap; }
+.nav-cta { background: var(--sage); color: #fff; padding: 9px 20px; border-radius: 40px; font-size: 13px; font-weight: 500; text-decoration: none; letter-spacing: 0.02em; transition: background .3s var(--ease); white-space: nowrap; }
 .nav-cta:hover { background: var(--sage-dark); }
 
 /* HERO */
@@ -93,9 +94,9 @@ nav {
 .hero h1 em { font-style: italic; color: var(--sage); }
 .hero-sub { font-size: 15px; font-weight: 300; color: var(--text-secondary); line-height: 1.8; max-width: 440px; margin-bottom: 2.5rem; }
 .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-.btn-primary { background: var(--sage); color: #fff; padding: 13px 28px; border-radius: 40px; font-size: 14px; font-weight: 500; text-decoration: none; letter-spacing: 0.02em; transition: background .2s; display: inline-block; border: none; cursor: pointer; font-family: 'Inter', sans-serif; }
+.btn-primary { background: var(--sage); color: #fff; padding: 13px 28px; border-radius: 40px; font-size: 14px; font-weight: 500; text-decoration: none; letter-spacing: 0.02em; transition: background .3s var(--ease); display: inline-block; border: none; cursor: pointer; font-family: 'Inter', sans-serif; }
 .btn-primary:hover { background: var(--sage-dark); }
-.btn-outline { color: var(--sage-dark); font-size: 14px; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--sage-mid); padding: 12px 22px; border-radius: 40px; cursor: pointer; font-family: 'Inter', sans-serif; transition: all .2s; background: none; }
+.btn-outline { color: var(--sage-dark); font-size: 14px; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--sage-mid); padding: 12px 22px; border-radius: 40px; cursor: pointer; font-family: 'Inter', sans-serif; transition: all .3s var(--ease); background: none; }
 .btn-outline:hover { border-color: var(--sage); color: var(--sage); }
 
 /* BRUSH DIVIDER */
@@ -126,7 +127,7 @@ section { padding: 5.5rem 3rem; position: relative; }
   background: #fff; padding: 2rem 1.75rem;
   border: 1px solid var(--border); border-radius: 2px;
   position: relative; overflow: hidden;
-  transition: box-shadow .2s, transform .2s;
+  transition: box-shadow .3s var(--ease), transform .3s var(--ease);
 }
 .service-card:hover { box-shadow: 0 8px 32px rgba(61,96,53,0.1); transform: translateY(-2px); }
 .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--sage-mid); }
@@ -150,7 +151,8 @@ section { padding: 5.5rem 3rem; position: relative; }
   border-radius: 2px; position: relative; overflow: hidden;
   border: 1px solid var(--stone);
 }
-.about-img-frame::after { content: '針灸'; font-family: 'Noto Serif SC', serif; font-size: 80px; color: rgba(90,75,50,0.08); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); line-height: 1; }
+.about-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.about-img-frame:not(:has(.about-photo))::after { content: '針灸'; font-family: 'Noto Serif SC', serif; font-size: 80px; color: rgba(90,75,50,0.08); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); line-height: 1; }
 .about-frame-brush { position: absolute; bottom: 0; left: 0; right: 0; pointer-events: none; }
 /* WAX SEAL */
 .wax-seal { position: absolute; bottom: -20px; right: -20px; z-index: 2; filter: drop-shadow(2px 4px 8px rgba(139,26,26,0.25)); }
@@ -173,14 +175,14 @@ section { padding: 5.5rem 3rem; position: relative; }
 .booking-header { text-align: center; margin-bottom: 2.5rem; }
 .booking-header .section-body { margin: 0 auto; text-align: center; }
 .booking-options { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 1.5rem; }
-.booking-option-card { background: #fff; border: 1px solid var(--border); border-radius: 2px; padding: 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; transition: box-shadow .2s; position: relative; overflow: hidden; }
+.booking-option-card { background: #fff; border: 1px solid var(--border); border-radius: 2px; padding: 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; transition: box-shadow .3s var(--ease); position: relative; overflow: hidden; }
 .booking-option-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--sage-mid); }
 .booking-option-card:hover { box-shadow: 0 4px 24px rgba(61,96,53,0.1); }
 .booking-option-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--sage-light); display: flex; align-items: center; justify-content: center; color: var(--sage); }
 .booking-option-icon svg { width: 24px; height: 24px; }
 .booking-option-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; color: var(--ink); }
 .booking-option-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
-.booking-option-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--sage); color: #fff; padding: 11px 24px; border-radius: 40px; font-size: 13px; font-weight: 500; text-decoration: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif; transition: background .2s; }
+.booking-option-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--sage); color: #fff; padding: 11px 24px; border-radius: 40px; font-size: 13px; font-weight: 500; text-decoration: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif; transition: background .3s var(--ease); }
 .booking-option-cta:hover { background: var(--sage-dark); }
 .booking-option-cta.outline { background: none; color: var(--sage-dark); border: 1.5px solid var(--sage-mid); }
 .booking-option-cta.outline:hover { background: var(--sage-light); }
@@ -192,7 +194,7 @@ section { padding: 5.5rem 3rem; position: relative; }
 
 /* STEP INDICATOR — big, simple, always shows progress */
 .step-indicator { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 1.5rem 1rem 0; }
-.step-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--cream-dark); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-family: 'Inter', sans-serif; transition: all .2s; }
+.step-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--cream-dark); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-family: 'Inter', sans-serif; transition: all .3s var(--ease); }
 .step-dot.active { background: var(--sage); color: #fff; }
 .step-dot.done { background: var(--sage-mid); color: #fff; }
 .step-line { width: 28px; height: 2px; background: var(--cream-dark); }
@@ -211,7 +213,7 @@ section { padding: 5.5rem 3rem; position: relative; }
 .big-back-btn:hover { color: var(--ink); }
 
 .date-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.date-btn { padding: 16px 8px; border: 2px solid var(--border); border-radius: 8px; background: var(--cream); cursor: pointer; text-align: center; font-family: 'Inter', sans-serif; transition: all .15s; }
+.date-btn { padding: 16px 8px; border: 2px solid var(--border); border-radius: 8px; background: var(--cream); cursor: pointer; text-align: center; font-family: 'Inter', sans-serif; transition: all .25s var(--ease); }
 .date-btn:hover { border-color: var(--sage-mid); }
 .date-btn[aria-pressed="true"] { border-color: var(--sage); background: var(--sage-light); }
 .date-btn .date-day { font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 4px; }
@@ -234,7 +236,7 @@ section { padding: 5.5rem 3rem; position: relative; }
 
 .booking-summary { background: var(--sage-light); border-radius: 6px; padding: 14px 16px; margin-bottom: 1.5rem; font-size: 15px; color: var(--ink-soft); text-align: center; }
 
-.apt-type-btn { display: flex; align-items: center; gap: 14px; padding: 18px 16px; border: 2px solid var(--border); border-radius: 8px; cursor: pointer; width: 100%; background: var(--cream); text-align: left; font-family: 'Inter', sans-serif; transition: all .15s; margin-bottom: 10px; }
+.apt-type-btn { display: flex; align-items: center; gap: 14px; padding: 18px 16px; border: 2px solid var(--border); border-radius: 8px; cursor: pointer; width: 100%; background: var(--cream); text-align: left; font-family: 'Inter', sans-serif; transition: all .25s var(--ease); margin-bottom: 10px; }
 .apt-type-btn:hover { border-color: var(--sage-mid); background: var(--sage-light); }
 .apt-type-btn[aria-pressed="true"] { border-color: var(--sage); background: var(--sage-light); }
 .apt-type-btn[aria-pressed="true"] .apt-type-dot { background: var(--sage); border-color: var(--sage); }
@@ -243,7 +245,7 @@ section { padding: 5.5rem 3rem; position: relative; }
 
 .slots-heading { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
 .slots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.slot-btn { padding: 16px 10px; border-radius: 8px; border: 2px solid var(--border); background: transparent; font-size: 16px; font-weight: 500; color: var(--ink); cursor: pointer; transition: all .15s; font-family: 'Inter', sans-serif; }
+.slot-btn { padding: 16px 10px; border-radius: 8px; border: 2px solid var(--border); background: transparent; font-size: 16px; font-weight: 500; color: var(--ink); cursor: pointer; transition: all .25s var(--ease); font-family: 'Inter', sans-serif; }
 .slot-btn:hover:not(:disabled) { border-color: var(--sage); color: var(--sage-dark); }
 .slot-btn:disabled { color: var(--stone); border-color: var(--cream-dark); cursor: not-allowed; text-decoration: line-through; }
 .slot-btn[aria-pressed="true"] { background: var(--sage); border-color: var(--sage); color: #fff; }
@@ -254,7 +256,7 @@ section { padding: 5.5rem 3rem; position: relative; }
 .form-group textarea { resize: vertical; min-height: 80px; }
 .form-group input:focus, .form-group textarea:focus { border-color: var(--sage); outline: none; }
 
-.submit-btn { width: 100%; padding: 17px; background: var(--sage); color: #fff; border: none; border-radius: 6px; font-size: 17px; font-family: 'Inter', sans-serif; cursor: pointer; margin-top: 8px; transition: background .2s; font-weight: 600; }
+.submit-btn { width: 100%; padding: 17px; background: var(--sage); color: #fff; border: none; border-radius: 6px; font-size: 17px; font-family: 'Inter', sans-serif; cursor: pointer; margin-top: 8px; transition: background .3s var(--ease); font-weight: 600; }
 .submit-btn:hover { background: var(--sage-dark); }
 .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .form-note { text-align: center; margin-top: 12px; font-size: 15px; min-height: 20px; }
@@ -262,7 +264,7 @@ section { padding: 5.5rem 3rem; position: relative; }
 .call-banner::after { content: '電'; font-family: 'Noto Serif SC', serif; font-size: 100px; color: rgba(255,255,255,0.04); position: absolute; right: 8rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
 .call-banner h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; margin-bottom: 4px; }
 .call-banner p { font-size: 13px; color: rgba(255,255,255,0.6); }
-.call-btn { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); padding: 13px 26px; border-radius: 40px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: opacity .2s; }
+.call-btn { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); padding: 13px 26px; border-radius: 40px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: opacity .3s var(--ease); }
 .call-btn:hover { opacity: 0.9; }
 .call-btn svg { width: 18px; height: 18px; }
 
@@ -289,7 +291,7 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
 .footer-col h2 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 1rem; font-weight: 500; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
 .footer-col ul li { font-size: 13px; }
-.footer-col ul a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color .15s; }
+.footer-col ul a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color .25s var(--ease); }
 .footer-col ul a:hover { color: #fff; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; justify-content: space-between; font-size: 12px; flex-wrap: wrap; gap: 8px; }
 .footer-bottom a { color: rgba(255,255,255,0.3); text-decoration: none; }
@@ -302,7 +304,7 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
   .intro-strip { flex-direction: column; gap: 1.5rem; padding: 2rem 1.5rem; }
   .intro-divider { width: 40px; height: 1px; }
   .intro-quote { border-left: none; border-top: 1px solid var(--sage-mid); padding-left: 0; padding-top: 1.5rem; }
-  .about-inner { grid-template-columns: 1fr; gap: 3rem; } .about-visual { display: none; }
+  .about-inner { grid-template-columns: 1fr; gap: 3rem; } .about-visual { order: -1; } .about-img-frame { max-width: 260px; } .wax-seal { transform: scale(0.75); right: -10px; bottom: -14px; }
   .booking-options { grid-template-columns: 1fr; }
   .date-grid { grid-template-columns: repeat(2, 1fr); }
   .test-grid { grid-template-columns: 1fr; } .process-brush-row { flex-direction: column; } .process-step::after { display: none; }
@@ -315,7 +317,21 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
   .nav-cta { display: none; }
 }
 
+/* SMOOTHNESS: gentle fade-up as sections scroll into view (JS adds .js /
+   .in; without JS everything is simply visible), and soft entrances for
+   the booking form and each step. Reduced-motion users get no animation. */
+html.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+html.js .reveal.in { opacity: 1; transform: none; }
+@keyframes softIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.booking-form-wrap.open { animation: softIn .5s var(--ease) both; }
+.step-panel.active { animation: softIn .4s var(--ease) both; }
+.add-cal-btn, .date-btn, .slot-btn, .apt-type-btn { transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link"><span class="en-show">Skip to main content</span><span class="zh-show">跳到主要内容</span></a>
@@ -453,12 +469,15 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
       <article class="service-card" role="listitem">
         <div class="service-icon-wrap">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs><filter id="si1"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
-            <!-- Brush-stroke needle -->
-            <path d="M24 4 C24.5 8 25 14 24.5 22 C24 30 23.5 38 24 44" stroke="#3d6035" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#si1)"/>
-            <path d="M18 18 C20 17 22 16.5 24.5 17 C27 17.5 29 18 31 18.5" stroke="#3d6035" stroke-width="1.5" fill="none" stroke-linecap="round" filter="url(#si1)" opacity="0.6"/>
-            <path d="M17 26 C19.5 25 22 24.5 24.5 25 C27 25.5 29.5 26 32 26.5" stroke="#3d6035" stroke-width="1.2" fill="none" stroke-linecap="round" filter="url(#si1)" opacity="0.5"/>
-            <circle cx="24" cy="6" r="2.5" fill="#7a5a10" opacity="0.8"/>
+            <defs><filter id="si1" filterUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
+            <!-- Skin -->
+            <path d="M5 42 C12 40.5 20 41.5 27 40.5" stroke="#a8c4a0" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#si1)" opacity="0.7"/>
+            <!-- Fine needle, angled into the skin -->
+            <path d="M14 40 C18 35 23 29 29.5 21.5" stroke="#3d6035" stroke-width="1.4" fill="none" stroke-linecap="round" filter="url(#si1)"/>
+            <!-- Coiled handle -->
+            <path d="M29.5 21.5 C32 18.5 34.5 15.5 37.5 12" stroke="#3d6035" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#si1)" opacity="0.85"/>
+            <path d="M29.6 18.6 L32.6 21.2 M31.8 16 L34.8 18.6 M34 13.4 L37 16" stroke="#7a5a10" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <circle cx="38.8" cy="10.5" r="2.4" fill="#7a5a10" opacity="0.8"/>
           </svg>
         </div>
         <!-- Faint brush stroke behind card -->
@@ -474,11 +493,16 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
       <article class="service-card" role="listitem">
         <div class="service-icon-wrap">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs><filter id="si2"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
-            <path d="M14 30 C12 20 14 10 24 8 C34 10 36 20 34 30" stroke="#3d6035" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#si2)"/>
-            <path d="M12 32 L36 32" stroke="#3d6035" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#si2)"/>
-            <ellipse cx="24" cy="36" rx="12" ry="5" stroke="#3d6035" stroke-width="2" fill="none" filter="url(#si2)"/>
-            <path d="M20 20 C22 18 26 18 28 20" stroke="#7a5a10" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <defs><filter id="si2" filterUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
+            <!-- Skin -->
+            <path d="M5 39 C14 37.5 34 37.5 43 39" stroke="#a8c4a0" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#si2)" opacity="0.7"/>
+            <!-- Round glass cup resting on the skin -->
+            <path d="M17 37 C12.5 33 10.5 27 11.5 21 C12.5 13.5 17.5 9 24 9 C30.5 9 35.5 13.5 36.5 21 C37.5 27 35.5 33 31 37" stroke="#3d6035" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#si2)"/>
+            <path d="M16.5 37 C20 38.6 28 38.6 31.5 37" stroke="#3d6035" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#si2)"/>
+            <!-- Glass shine -->
+            <path d="M16.5 20 C17.2 16 19.5 13.3 22.5 12.4" stroke="#3d6035" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.35"/>
+            <!-- Gentle suction under the cup -->
+            <path d="M19.5 35 C22 32.8 26 32.8 28.5 35" stroke="#8b1a1a" stroke-width="1.6" fill="none" stroke-linecap="round" filter="url(#si2)" opacity="0.4"/>
           </svg>
         </div>
         <svg class="service-brush" width="100" height="80" viewBox="0 0 100 80" aria-hidden="true">
@@ -493,7 +517,7 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
       <article class="service-card" role="listitem">
         <div class="service-icon-wrap">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs><filter id="si3"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
+            <defs><filter id="si3" filterUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
             <!-- Bamboo-style herb -->
             <path d="M24 44 C24 36 23.5 28 24 20 C24.5 12 24 6 24 4" stroke="#3d6035" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#si3)"/>
             <path d="M24 32 C30 28 36 24 40 18" stroke="#3d6035" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#si3)"/>
@@ -515,7 +539,7 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
       <article class="service-card" role="listitem">
         <div class="service-icon-wrap">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs><filter id="si4"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
+            <defs><filter id="si4" filterUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs>
             <!-- Moxa stick -->
             <path d="M24 40 L24 16" stroke="#8b1a1a" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#si4)" opacity="0.7"/>
             <!-- Smoke/heat wisps -->
@@ -563,8 +587,9 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
         <li class="cred-item"><span class="cred-dot" aria-hidden="true"></span><span class="en-show">Member, American Society of Acupuncturists</span><span class="zh-show">美国针灸师学会会员</span></li>
       </ul>
     </div>
-    <div class="about-visual" aria-hidden="true">
+    <div class="about-visual">
       <div class="about-img-frame">
+        <img class="about-photo" src="/dr-duan.jpg" alt="Dr. Duan, licensed acupuncturist" width="200" height="300" loading="lazy" />
         <!-- Ink wash mountain at bottom of photo frame -->
         <svg class="about-frame-brush" viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs><filter id="mtn"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.1" numOctaves="4" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12"/></filter></defs>
@@ -1239,6 +1264,28 @@ function selectAptType(el) {
   // Appointment types have different lengths, so the open times differ too.
   if (selectedDateStr) loadSlots(selectedDateStr);
 }
+
+// Gentle fade-up for sections as they scroll into view.
+(function () {
+  const targets = document.querySelectorAll(
+    '.intro-strip, .services-header, .service-card, .about-inner > *, .process-inner > .section-eyebrow, .process-inner > .section-title, .process-step, .booking-header, .booking-option-card, .call-banner, .test-header, .test-card'
+  );
+  if (!('IntersectionObserver' in window)) return;
+  const siblingIndex = (el) => Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal')).indexOf(el);
+  targets.forEach((el) => el.classList.add('reveal'));
+  targets.forEach((el) => { el.style.transitionDelay = `${Math.min(siblingIndex(el), 4) * 90}ms`; });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      io.unobserve(el);
+      el.classList.add('in');
+      // Once it has faded in, drop the reveal styles so hover effects feel normal again.
+      setTimeout(() => { el.classList.remove('reveal', 'in'); el.style.transitionDelay = ''; }, 1400);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  targets.forEach((el) => io.observe(el));
+})();
 </script>
 </body>
 </html>
