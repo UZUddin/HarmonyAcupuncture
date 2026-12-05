@@ -377,7 +377,9 @@ async function saveOpenTime(dateStr) {
     });
     const data = await safeJson(res);
     if (!res.ok) {
-      errorEl.textContent = data.error || (isZh() ? '保存失败。' : 'Failed to save.');
+      errorEl.textContent = res.status === 409 && isZh()
+        ? '该时段已被占用，无法开放预约。'
+        : data.error || (isZh() ? '保存失败。' : 'Failed to save.');
       return;
     }
     loadDay(dateStr);

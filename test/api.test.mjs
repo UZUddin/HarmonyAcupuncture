@@ -241,3 +241,54 @@ test('missing Google setup gives a friendly 503, not a crash', async () => {
   assert.match((await res.json()).error, /call \(770\) 310-8070/);
   if (saved) process.env.GOOGLE_SERVICE_ACCOUNT_KEY = saved;
 });
+
+// ---------- free/busy tidy-up in the Schedule Helper ----------
+const openWindowsOn = async (date) =>
+  (await (await admin('GET', `/day?date=${date}`)).json()).openWindows.map((w) => `${fmt(w.start)}-${fmt(w.end)}`);
+const addOpen = (start_time, end_time) => admin('POST', '/open-time', { body: { date: DAY, start_time, end_time } });
+const addBusy = (start_time, end_time) => admin('POST', '/block', { body: { date: DAY, start_time, end_time, label: 'Lunch' } });
+
+test('overlapping or touching free time merges into one window', async () => {
+  await addOpen('09:00', '12:00');
+  await addOpen('11:00', '14:00'); // overlaps
+  await addOpen('14:00', '15:00'); // touches
+  await addOpen('16:00', '17:00'); // separate
+  assert.deepEqual(await openWindowsOn(DAY), ['9:00 AM-3:00 PM', '4:00 PM-5:00 PM']);
+});
+
+test('one new window can bridge two existing ones', async () => {
+  await addOpen('09:00', '10:00');
+  await addOpen('11:00', '12:00');
+  await addOpen('09:30', '11:30');
+  assert.deepEqual(await openWindowsOn(DAY), ['9:00 AM-12:00 PM']);
+});
+
+test('busy time cuts free time into before and after', async () => {
+  await addOpen('09:00', '17:00');
+  const res = await addBusy('12:00', '13:00');
+  assert.equal((await res.json()).splitWindows, 1);
+  assert.deepEqual(await openWindowsOn(DAY), ['9:00 AM-12:00 PM', '1:00 PM-5:00 PM']);
+});
+
+test('busy at the edge trims; fully covered free time is removed; tiny leftovers dropped', async () => {
+  await addOpen('09:00', '12:00');
+  await addBusy('08:00', '10:00'); // trims the start
+  assert.deepEqual(await openWindowsOn(DAY), ['10:00 AM-12:00 PM']);
+  await addBusy('10:15', '12:00'); // leaves only 15 min: dropped
+  assert.deepEqual(await openWindowsOn(DAY), []);
+});
+
+test('adding free time over existing busy time skips the busy part', async () => {
+  busyBlock(DAY, '12:00', '13:00'); // e.g. lunch already on her Google Calendar
+  await addOpen('09:00', '17:00');
+  assert.deepEqual(await openWindowsOn(DAY), ['9:00 AM-12:00 PM', '1:00 PM-5:00 PM']);
+  const res = await addOpen('12:00', '13:00'); // entirely busy
+  assert.equal(res.status, 409);
+});
+
+test('free time keeps working for booking after a split', async () => {
+  await addOpen('09:00', '12:00');
+  await addBusy('10:00', '10:30');
+  const res = await handleSlots(req('GET', `/api/bookings/slots?date=${DAY}&service=follow_up`), NOW);
+  assert.deepEqual((await res.json()).openSlots.map(fmt), ['9:00 AM', '10:30 AM', '11:00 AM']);
+});
