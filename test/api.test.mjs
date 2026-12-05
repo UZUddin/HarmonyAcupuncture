@@ -362,3 +362,33 @@ test('Staff page busy time splits a Google "Work" event too, keeping the name', 
   const work = day.events.filter((e) => e.summary === 'Work').map((e) => `${fmt(e.start)}-${fmt(e.end)}`);
   assert.deepEqual(work, ['9:00 AM-12:00 PM', '1:00 PM-5:00 PM']);
 });
+
+// ---------- patient details + reschedule keeps length ----------
+test('patient details (name, phone, email, visit, concern) come back for the Staff page', async () => {
+  openWindow(DAY, '09:00', '12:00');
+  await handleBook(req('POST', '/api/bookings', {
+    body: booking({ starts_at: zonedToUtc(DAY, '09:00').toISOString(), service_type: 'initial_consultation', email: 'mei@example.com', chief_complaint: 'Lower back pain' }),
+  }), NOW);
+  const day = await (await admin('GET', `/day?date=${DAY}`)).json();
+  const appt = day.events.find((e) => e.isPatientBooking);
+  assert.deepEqual(appt.patient, {
+    name: 'Mei Lin',
+    service: { en: 'Initial Consultation', zh: '初次问诊' },
+    phone: '(770) 555-0101',
+    email: 'mei@example.com',
+    concern: 'Lower back pain',
+  });
+  const other = day.events.find((e) => !e.isPatientBooking);
+  assert.equal(other.patient, undefined); // her own events carry no patient info
+});
+
+test('reschedule with only a start time keeps the appointment length', async () => {
+  openWindow(DAY, '09:00', '12:00');
+  await handleBook(req('POST', '/api/bookings', { body: booking({ starts_at: zonedToUtc(DAY, '09:00').toISOString(), service_type: 'initial_consultation' }) }), NOW);
+  const appt = events.find((e) => e.summary.includes('Mei Lin'));
+  const res = await admin('PATCH', `/appointment/${appt.id}`, { body: { new_date: '2026-12-09', start_time: '14:00' } });
+  assert.equal(res.status, 200);
+  assert.equal(fmt(appt.start.dateTime), '2:00 PM');
+  assert.equal(fmt(appt.end.dateTime), '3:15 PM'); // still 75 minutes
+  assert.equal(clinicDateOf(new Date(appt.start.dateTime)), '2026-12-09');
+});

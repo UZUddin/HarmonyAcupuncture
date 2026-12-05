@@ -51,7 +51,7 @@ h1 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500
 .event-label { font-size: 13px; color: var(--text-muted); margin-left: 8px; }
 .event-tag { font-size: 11px; background: var(--sage-light); color: var(--sage-dark); padding: 2px 8px; border-radius: 10px; margin-left: 8px; }
 .event-tag.open-tag { background: #fff3d6; color: #8a5a00; }
-.delete-btn { background: none; border: 1px solid var(--border); border-radius: 6px; width: 32px; height: 32px; cursor: pointer; color: var(--red); font-size: 16px; }
+.delete-btn { white-space: nowrap; flex-shrink: 0; background: none; border: 1px solid var(--border); border-radius: 6px; width: 32px; height: 32px; cursor: pointer; color: var(--red); font-size: 16px; }
 .no-events { font-size: 14px; color: var(--text-muted); padding: 6px 0; }
 .closed-note { font-size: 14px; color: var(--text-muted); font-style: italic; padding: 6px 0; }
  
@@ -65,6 +65,29 @@ h1 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500
 .add-block-form select, .add-block-form input { width: 100%; padding: 10px; font-size: 15px; border: 1.5px solid var(--border); border-radius: 6px; }
 .save-block-btn { width: 100%; padding: 12px; font-size: 15px; font-weight: 600; background: var(--sage); color: #fff; border: none; border-radius: 6px; cursor: pointer; margin-top: 4px; }
 .form-error { color: var(--red); font-size: 13px; margin-top: 6px; }
+
+/* Free time drawn as a bracket around the events inside it */
+.open-block { margin: 6px 0 10px; }
+.open-cap { font-size: 14px; font-style: italic; color: #a8662b; display: flex; align-items: center; gap: 6px; }
+.open-end { margin-top: 2px; }
+.open-inner { border-left: 2px solid #d6a04e; margin: 4px 0 4px 3px; padding: 2px 0 2px 16px; min-height: 18px; }
+.open-empty { font-size: 13px; color: var(--text-muted); font-style: italic; padding: 6px 0; }
+.open-del { background: none; border: none; color: #c08a5a; font-size: 13px; cursor: pointer; padding: 2px 6px; font-style: normal; }
+.open-del:hover { color: var(--red); }
+
+/* Tappable patient appointment rows */
+.event-main.tappable { cursor: pointer; border-radius: 6px; padding: 2px 4px; margin: -2px -4px; }
+.event-main.tappable:hover { background: var(--sage-light); }
+.details-hint { font-size: 12px; color: var(--sage-dark); margin-left: 8px; white-space: nowrap; }
+
+/* Patient details shown when "Reschedule" is tapped */
+.patient-card { background: var(--sage-light); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+.patient-card .pc-name { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.patient-card .pc-row { display: flex; gap: 10px; font-size: 15px; padding: 4px 0; }
+.patient-card .pc-label { min-width: 64px; font-size: 13px; color: var(--text-muted); padding-top: 2px; }
+.patient-card a { color: var(--sage-dark); font-weight: 600; }
+.patient-card .pc-call { display: inline-block; margin-top: 8px; padding: 10px 16px; background: var(--sage); color: #fff; border-radius: 6px; text-decoration: none; font-weight: 600; }
+.length-note { font-size: 13px; color: var(--text-muted); margin: -4px 0 10px; }
 </style>
 </head>
 <body>
@@ -272,43 +295,7 @@ async function loadDay(dateStr) {
         .join(', ');
     }
  
-    let html = '';
-    if (!data.events || data.events.length === 0) {
-      html += `<p class="no-events">${isZh() ? '当天没有安排。' : 'Nothing scheduled.'}</p>`;
-    } else {
-      data.events.forEach((ev) => {
-        const timeText = ev.allDay ? (isZh() ? '全天' : 'All day') : `${fmtTime(ev.start)} – ${fmtTime(ev.end)}`;
-        const tag = ev.isPatientBooking
-          ? `<span class="event-tag">${isZh() ? '患者预约' : 'Patient'}</span>`
-          : ev.isOpenOverride
-          ? `<span class="event-tag open-tag">${isZh() ? '可预约时间' : 'Open'}</span>`
-          : '';
-        let actionBtns = '';
-        if (ev.isPatientBooking) {
-          actionBtns = `
-            <button class="delete-btn" style="width:auto;padding:0 10px;font-size:13px;" onclick="toggleRescheduleForm('${ev.id}','${dateStr}')">${isZh() ? '改期' : 'Reschedule'}</button>
-            <button class="delete-btn" style="width:auto;padding:0 10px;font-size:13px;" onclick="cancelAppointment('${ev.id}','${dateStr}')">${isZh() ? '取消' : 'Cancel'}</button>`;
-        } else {
-          actionBtns = `<button class="delete-btn" onclick="deleteBlock('${ev.id}','${dateStr}')" aria-label="Delete">✕</button>`;
-        }
-        html += `<div class="event-row">
-          <div><span class="event-time">${timeText}</span><span class="event-label">${escapeHtml(ev.summary)}</span>${tag}</div>
-          <div style="display:flex;gap:6px;">${actionBtns}</div>
-        </div>`;
-        if (ev.isPatientBooking) {
-          html += `<div class="add-block-form" id="reschedule-${ev.id}">
-            <label>${isZh() ? '新日期' : 'New date'}</label>
-            <input type="date" id="reschedule-date-${ev.id}" value="${dateStr}" />
-            <div class="form-row-inline" style="margin-top:10px;">
-              <div><label>${isZh() ? '开始时间' : 'Start'}</label>${buildTimeSelect(`reschedule-start-${ev.id}`)}</div>
-              <div><label>${isZh() ? '结束时间' : 'End'}</label>${buildTimeSelect(`reschedule-end-${ev.id}`)}</div>
-            </div>
-            <button class="save-block-btn" onclick="saveReschedule('${ev.id}','${dateStr}')">${isZh() ? '保存新时间' : 'Save new time'}</button>
-            <p class="form-error" id="reschedule-error-${ev.id}"></p>
-          </div>`;
-        }
-      });
-    }
+    let html = renderDayEvents(data.events || [], dateStr);
  
     {
       html += `<button class="add-block-btn" onclick="toggleAddForm('${dateStr}')">+ ${isZh() ? '添加不可预约时间' : 'Add busy time'}</button>
@@ -341,17 +328,148 @@ async function loadDay(dateStr) {
   }
 }
  
-function buildTimeSelect(id) {
+// ---------- Day list: free time wraps the events inside it ----------
+// Free-time blocks (Staff page "free time" or Google "Work" events) are not
+// rows. They're drawn as a bracket: "Work 9:00am" on top, a line down the
+// left around everything inside, and the end time at the bottom.
+
+function fmtShort(iso) {
+  const t = fmtTime(iso);
+  return isZh() ? t : t.replace(' ', '').toLowerCase(); // 9:00am
+}
+
+function renderEventRow(ev, dateStr) {
+  const timeText = ev.allDay ? (isZh() ? '全天' : 'All day') : `${fmtTime(ev.start)} – ${fmtTime(ev.end)}`;
+  const tag = ev.isPatientBooking
+    ? `<span class="event-tag">${isZh() ? '患者预约' : 'Patient'}</span>`
+    : '';
+  let actionBtns = '';
+  if (ev.isPatientBooking) {
+    actionBtns = `
+      <button class="delete-btn" style="width:auto;padding:0 10px;font-size:13px;" onclick="toggleRescheduleForm('${ev.id}','${dateStr}')">${isZh() ? '改期' : 'Reschedule'}</button>
+      <button class="delete-btn" style="width:auto;padding:0 10px;font-size:13px;" onclick="cancelAppointment('${ev.id}','${dateStr}')">${isZh() ? '取消' : 'Cancel'}</button>`;
+  } else {
+    actionBtns = `<button class="delete-btn" onclick="deleteBlock('${ev.id}','${dateStr}')" aria-label="Delete">✕</button>`;
+  }
+  // Tapping a patient appointment anywhere opens its details (same panel
+  // as Reschedule), so she can see who it is and call them.
+  const main = ev.isPatientBooking
+    ? `<div class="event-main tappable" role="button" tabindex="0" aria-expanded="false" aria-controls="reschedule-${ev.id}"
+         onclick="toggleRescheduleForm('${ev.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRescheduleForm('${ev.id}')}">`
+    : `<div class="event-main">`;
+  const hint = ev.isPatientBooking ? `<span class="details-hint" id="hint-${ev.id}">${isZh() ? '详情 ▾' : 'Details ▾'}</span>` : '';
+  let html = `<div class="event-row">
+    ${main}<span class="event-time">${timeText}</span><span class="event-label">${escapeHtml(ev.summary)}</span>${tag}${hint}</div>
+    <div style="display:flex;gap:6px;">${actionBtns}</div>
+  </div>`;
+  if (ev.isPatientBooking) {
+    html += `<div class="add-block-form" id="reschedule-${ev.id}">
+      ${patientCard(ev)}
+      <label>${isZh() ? '新日期' : 'New date'}</label>
+      <input type="date" id="reschedule-date-${ev.id}" value="${dateStr}" />
+      <div style="margin-top:10px;">
+        <label>${isZh() ? '新开始时间' : 'New start time'}</label>${buildTimeSelect(`reschedule-start-${ev.id}`, startTimeValue(ev.start))}
+      </div>
+      <p class="length-note" style="margin-top:6px;">${isZh() ? `时长保持 ${minutesBetween(ev)} 分钟不变` : `Keeps the same length (${minutesBetween(ev)} min)`}</p>
+      <button class="save-block-btn" onclick="saveReschedule('${ev.id}','${dateStr}')">${isZh() ? '保存新时间' : 'Save new time'}</button>
+      <p class="form-error" id="reschedule-error-${ev.id}"></p>
+    </div>`;
+  }
+  return html;
+}
+
+function renderDayEvents(events, dateStr) {
+  if (events.length === 0) {
+    return `<p class="no-events">${isZh() ? '当天没有安排。' : 'Nothing scheduled.'}</p>`;
+  }
+  const byStart = (a, b) => new Date(a.start) - new Date(b.start);
+  const windows = events.filter((e) => e.isOpenOverride && !e.allDay).sort(byStart);
+  const others = events.filter((e) => !windows.includes(e));
+
+  // Overlapping free-time blocks are drawn as one bracket.
+  const groups = [];
+  for (const w of windows) {
+    const last = groups[groups.length - 1];
+    if (last && new Date(w.start) < new Date(last.end)) {
+      last.windows.push(w);
+      if (new Date(w.end) > new Date(last.end)) last.end = w.end;
+    } else {
+      groups.push({ start: w.start, end: w.end, windows: [w], items: [] });
+    }
+  }
+
+  const allDay = [];
+  const loose = [];
+  for (const ev of others.sort(byStart)) {
+    if (ev.allDay) { allDay.push(ev); continue; }
+    const g = groups.find((g) => new Date(ev.start) >= new Date(g.start) && new Date(ev.start) < new Date(g.end));
+    if (g) g.items.push(ev); else loose.push(ev);
+  }
+
+  const timeline = [
+    ...groups.map((g) => ({ start: g.start, html: renderOpenBlock(g, dateStr) })),
+    ...loose.map((ev) => ({ start: ev.start, html: renderEventRow(ev, dateStr) })),
+  ].sort(byStart);
+
+  return allDay.map((ev) => renderEventRow(ev, dateStr)).join('') + timeline.map((t) => t.html).join('');
+}
+
+function renderOpenBlock(g, dateStr) {
+  const delBtn = (w) =>
+    `<button class="open-del" onclick="deleteBlock('${w.id}','${dateStr}')" aria-label="${isZh() ? '删除可预约时间' : 'Delete free time'}">✕</button>`;
+  const name = (w) => escapeHtml(w.summary && w.summary !== '(no title)' ? w.summary : (isZh() ? '可预约' : 'Available'));
+  const head = g.windows.length === 1
+    ? `<div class="open-cap">${name(g.windows[0])} ${fmtShort(g.start)} ${delBtn(g.windows[0])}</div>`
+    : g.windows.map((w) => `<div class="open-cap">${name(w)} ${fmtShort(w.start)} – ${fmtShort(w.end)} ${delBtn(w)}</div>`).join('');
+  const inner = g.items.length
+    ? g.items.map((ev) => renderEventRow(ev, dateStr)).join('')
+    : `<p class="open-empty">${isZh() ? '暂无预约' : 'No appointments yet'}</p>`;
+  return `<div class="open-block">
+    ${head}
+    <div class="open-inner">${inner}</div>
+    <div class="open-cap open-end">${fmtShort(g.end)}</div>
+  </div>`;
+}
+
+function buildTimeSelect(id, selected) {
   let options = '';
   for (let h = 7; h <= 20; h++) {
     for (let m = 0; m < 60; m += 30) {
       const hh = String(h).padStart(2, '0');
       const mm = String(m).padStart(2, '0');
       const label = new Date(`2000-01-01T${hh}:${mm}`).toLocaleTimeString(isZh() ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit' });
-      options += `<option value="${hh}:${mm}">${label}</option>`;
+      const sel = selected === `${hh}:${mm}` ? ' selected' : '';
+      options += `<option value="${hh}:${mm}"${sel}>${label}</option>`;
     }
   }
   return `<select id="${id}">${options}</select>`;
+}
+
+// "09:30" for an ISO time, in the clinic's timezone (pre-selects the
+// appointment's current start time).
+function startTimeValue(iso) {
+  return new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: CLINIC_TZ });
+}
+
+function minutesBetween(ev) {
+  return Math.round((new Date(ev.end) - new Date(ev.start)) / 60000);
+}
+
+function patientCard(ev) {
+  const p = ev.patient || {};
+  const dateText = new Date(ev.start).toLocaleDateString(isZh() ? 'zh-CN' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: CLINIC_TZ });
+  const row = (label, value) => (value ? `<div class="pc-row"><span class="pc-label">${label}</span><span>${value}</span></div>` : '');
+  const service = p.service ? (isZh() ? p.service.zh : p.service.en) : '';
+  const tel = (p.phone || '').replace(/[^\d+]/g, '');
+  return `<div class="patient-card">
+    <div class="pc-name">${escapeHtml(p.name || ev.summary)}</div>
+    ${row(isZh() ? '类型' : 'Visit', escapeHtml(service))}
+    ${row(isZh() ? '时间' : 'When', `${escapeHtml(dateText)}, ${fmtTime(ev.start)} – ${fmtTime(ev.end)} (${minutesBetween(ev)} ${isZh() ? '分钟' : 'min'})`)}
+    ${row(isZh() ? '电话' : 'Phone', p.phone ? `<a href="tel:${escapeHtml(tel)}">${escapeHtml(p.phone)}</a>` : '')}
+    ${row(isZh() ? '邮箱' : 'Email', p.email ? `<a href="mailto:${escapeHtml(p.email)}">${escapeHtml(p.email)}</a>` : '')}
+    ${row(isZh() ? '主诉' : 'Concern', escapeHtml(p.concern || ''))}
+    ${p.phone ? `<a class="pc-call" href="tel:${escapeHtml(tel)}">📞 ${isZh() ? '致电患者' : 'Call patient'}</a>` : ''}
+  </div>`;
 }
  
 function toggleAddForm(dateStr) {
@@ -430,13 +548,15 @@ async function deleteBlock(eventId, dateStr) {
 }
  
 function toggleRescheduleForm(eventId) {
-  document.getElementById(`reschedule-${eventId}`).classList.toggle('open');
+  const open = document.getElementById(`reschedule-${eventId}`).classList.toggle('open');
+  const hint = document.getElementById(`hint-${eventId}`);
+  if (hint) hint.textContent = open ? (isZh() ? '收起 ▴' : 'Hide ▴') : (isZh() ? '详情 ▾' : 'Details ▾');
+  document.querySelector(`[aria-controls="reschedule-${eventId}"]`)?.setAttribute('aria-expanded', String(open));
 }
  
 async function saveReschedule(eventId, originalDate) {
   const new_date = document.getElementById(`reschedule-date-${eventId}`).value;
   const start_time = document.getElementById(`reschedule-start-${eventId}`).value;
-  const end_time = document.getElementById(`reschedule-end-${eventId}`).value;
   const errorEl = document.getElementById(`reschedule-error-${eventId}`);
   errorEl.textContent = '';
  
@@ -444,7 +564,7 @@ async function saveReschedule(eventId, originalDate) {
     const res = await fetch(`${API_BASE}/api/admin/appointment/${eventId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json', 'X-Admin-Passcode': passcode },
-      body: JSON.stringify({ original_date: originalDate, new_date, start_time, end_time }),
+      body: JSON.stringify({ new_date, start_time }),
     });
     const data = await safeJson(res);
     if (!res.ok) {
