@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Harmony — Schedule Helper</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Jost:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -12,8 +12,8 @@
   --sage: #3d6035; --sage-dark: #274020; --sage-light: #e4ede0;
   --red: #a03030; --text-muted: #6a5e50; --border: rgba(80,60,30,0.16);
 }
-body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); font-size: 16px; line-height: 1.5; padding: 1.5rem; -webkit-font-smoothing: antialiased; }
-body.zh { font-family: 'Noto Serif SC', 'Inter', serif; }
+body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--ink); font-size: 16px; line-height: 1.5; padding: 1.5rem; -webkit-font-smoothing: antialiased; }
+body.zh { font-family: 'Noto Serif SC', 'Jost', serif; }
 body.zh .zh-show { display: inline; } body.zh .en-show { display: none; }
 body:not(.zh) .zh-show { display: none; } body:not(.zh) .en-show { display: inline; }
  
@@ -21,7 +21,7 @@ body:not(.zh) .zh-show { display: none; } body:not(.zh) .en-show { display: inli
 .back-link { display: inline-block; font-size: 15px; color: var(--sage-dark); text-decoration: none; font-weight: 500; padding: 8px 0; margin-bottom: 0.5rem; }
 .back-link:hover { text-decoration: underline; }
 .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-h1 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; }
+h1 { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 500; }
 .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; background: #fff; }
 .lang-btn { padding: 7px 14px; font-size: 13px; border: none; background: none; cursor: pointer; color: var(--text-muted); }
 .lang-btn.active { background: var(--sage); color: #fff; font-weight: 600; }
@@ -42,7 +42,7 @@ h1 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500
  
 .day-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
 .day-header { padding: 14px 18px; background: var(--cream-mid); display: flex; justify-content: space-between; align-items: baseline; }
-.day-name { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; }
+.day-name { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 600; }
 .day-hours { font-size: 13px; color: var(--text-muted); }
 .day-body { padding: 14px 18px; }
 .event-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--cream-mid); }
