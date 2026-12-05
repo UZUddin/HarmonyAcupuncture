@@ -270,6 +270,15 @@ section { padding: 5.5rem 3rem; position: relative; }
 
 /* TESTIMONIALS */
 .testimonials { background: var(--cream); }
+
+/* VISIT */
+.visit { background: var(--cream-mid); }
+.visit-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 340px 1fr; gap: 4rem; align-items: center; }
+.visit-photo { position: relative; aspect-ratio: 1; border: 1px solid var(--stone); border-radius: 2px; overflow: hidden; background: #e8dfd0; }
+.visit-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.visit-address { font-style: normal; font-size: 17px; line-height: 1.7; color: var(--ink); margin-bottom: 0.75rem; }
+.visit-note { font-size: 14px; color: var(--text-muted); margin-bottom: 1.75rem; }
+.visit-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .test-inner { max-width: 1100px; margin: 0 auto; }
 .test-header { text-align: center; margin-bottom: 3rem; }
 .test-header .section-body { margin: 0 auto; }
@@ -306,6 +315,7 @@ footer::before { content: '和'; font-family: 'Noto Serif SC', serif; font-size:
   .intro-quote { border-left: none; border-top: 1px solid var(--sage-mid); padding-left: 0; padding-top: 1.5rem; }
   .about-inner { grid-template-columns: 1fr; gap: 3rem; } .about-visual { order: -1; } .about-img-frame { max-width: 260px; } .wax-seal { transform: scale(0.75); right: -10px; bottom: -14px; }
   .booking-options { grid-template-columns: 1fr; }
+  .visit-inner { grid-template-columns: 1fr; gap: 2rem; } .visit-photo { max-width: 320px; }
   .date-grid { grid-template-columns: repeat(2, 1fr); }
   .test-grid { grid-template-columns: 1fr; } .process-brush-row { flex-direction: column; } .process-step::after { display: none; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
@@ -578,7 +588,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
     <div>
       <p class="section-eyebrow" aria-hidden="true"><span class="en-show">About the practitioner</span><span class="zh-show">关于医师</span></p>
       <h2 class="section-title" id="about-heading"><span class="en-show">Rooted in tradition,<br>guided by compassion</span><span class="zh-show">传承经典，<br>以仁心施治</span></h2>
-      <p class="section-body"><span class="en-show">With over 15 years of clinical experience, Dr. Duan brings deep expertise in Traditional Chinese Medicine to every patient encounter. Trained in both classical theory and modern integrative approaches, her practice treats the whole person.</span><span class="zh-show">段医生拥有超过15年临床经验，精通传统中医理论与现代综合疗法，注重整体调理。</span></p>
+      <p class="section-body"><span class="en-show">With over 15 years of clinical experience, Dr. Azure Duan brings deep expertise in Traditional Chinese Medicine to every patient encounter. Trained in both classical theory and modern integrative approaches, her practice treats the whole person.</span><span class="zh-show">段医生拥有超过15年临床经验，精通传统中医理论与现代综合疗法，注重整体调理。</span></p>
       <ul class="cred-list" aria-label="Credentials">
         <li class="cred-item"><span class="cred-dot" aria-hidden="true"></span><span class="en-show">Licensed Acupuncturist (L.Ac.), State of Georgia</span><span class="zh-show">佐治亚州执照针灸师 (L.Ac.)</span></li>
         <li class="cred-item"><span class="cred-dot" aria-hidden="true"></span><span class="en-show">NCCAOM Board Certified — Acupuncture &amp; Oriental Medicine</span><span class="zh-show">NCCAOM全国认证针灸及东方医学</span></li>
@@ -589,7 +599,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
     </div>
     <div class="about-visual">
       <div class="about-img-frame">
-        <img class="about-photo" src="/dr-duan.jpg" alt="Dr. Duan, licensed acupuncturist" width="720" height="960" loading="lazy" />
+        <img class="about-photo" src="/dr-duan.jpg" alt="Dr. Azure Duan, licensed acupuncturist" width="720" height="960" loading="lazy" />
         <!-- Ink wash mountain at bottom of photo frame -->
         <svg class="about-frame-brush" viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs><filter id="mtn"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.1" numOctaves="4" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12"/></filter></defs>
@@ -830,6 +840,28 @@ html.js .reveal.in { opacity: 1; transform: none; }
         <p class="test-quote"><span class="en-show">Dr. Duan is the best! She is nice, kind, polite, humble, and extremely knowledgeable in her profession. She addresses the root of problems and not just the symptoms.</span><span class="zh-show">段医生是最棒的！她亲切、和善、有礼、谦逊，专业知识非常渊博。她从根本上解决问题，而不只是缓解症状。</span></p>
         <p class="test-author">— Rocky H.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit" aria-labelledby="visit-heading">
+  <div class="visit-inner">
+    <div class="visit-photo">
+      <img src="/clinic.jpg" alt="Harmony Acupuncture &amp; Wellness clinic building in Duluth, GA" width="348" height="348" loading="lazy" />
+    </div>
+    <div>
+      <p class="section-eyebrow" aria-hidden="true"><span class="en-show">Visit the clinic</span><span class="zh-show">诊所位置</span></p>
+      <h2 class="section-title" id="visit-heading"><span class="en-show">Find us in Duluth</span><span class="zh-show">欢迎来访</span></h2>
+      <address class="visit-address">
+        2760 Peachtree Industrial Blvd<br>
+        <span class="en-show">Suite E, Duluth, GA 30097</span><span class="zh-show">E室, 达卢斯, GA 30097</span>
+      </address>
+      <p class="visit-note"><span class="en-show">By appointment. Please book online or call ahead.</span><span class="zh-show">仅限预约就诊，请在线预约或提前致电。</span></p>
+      <div class="visit-actions">
+        <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=2760+Peachtree+Industrial+Blvd+Suite+E+Duluth+GA+30097" target="_blank" rel="noopener"><span class="en-show">Get directions</span><span class="zh-show">查看路线</span></a>
+        <a class="btn-outline" href="tel:+17703108070">(770) 310-8070</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1268,7 +1300,7 @@ function selectAptType(el) {
 // Gentle fade-up for sections as they scroll into view.
 (function () {
   const targets = document.querySelectorAll(
-    '.intro-strip, .services-header, .service-card, .about-inner > *, .process-inner > .section-eyebrow, .process-inner > .section-title, .process-step, .booking-header, .booking-option-card, .call-banner, .test-header, .test-card'
+    '.intro-strip, .services-header, .service-card, .about-inner > *, .process-inner > .section-eyebrow, .process-inner > .section-title, .process-step, .booking-header, .booking-option-card, .call-banner, .test-header, .test-card, .visit-inner > *'
   );
   if (!('IntersectionObserver' in window)) return;
   const siblingIndex = (el) => Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal')).indexOf(el);
